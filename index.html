@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZONE | إدارة المنتجات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-mark">🔥</span>
+        <div>
+            <strong>ZONE</strong>
+            <small>إدارة المنتجات</small>
+        </div>
+    </div>
+    <span class="topbar-label">Products Management</span>
+</header>
+
+<main class="page">
+
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">ZONE RESTAURANT</p>
+            <h1>إدارة المنتجات</h1>
+            <p class="muted">إضافة المنتجات وتعديلها وحذفها من قائمة المطعم.</p>
+        </div>
+        <div class="heading-chip">
+            <span class="live-dot"></span>
+            إدارة المنيو
+        </div>
+    </section>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <section class="layout">
+
+        <!-- Product Form -->
+        <section class="panel form-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="section-kicker">PRODUCT DETAILS</span>
+                    <h2 id="formTitle">إضافة منتج جديد</h2>
+                </div>
+                <span class="panel-icon">＋</span>
+            </div>
+
+            <form id="productForm">
+
+                <input type="hidden" id="editId">
+
+                <div class="form-grid">
+
+                    <label class="field">
+                        <span>رقم المنتج <b>*</b></span>
+                        <input
+                            id="productNumber"
+                            type="text"
+                            placeholder="مثال: P001"
+                            required
+                            maxlength="40"
+                        >
+                    </label>
+
+                    <label class="field">
+                        <span>اسم المنتج <b>*</b></span>
+                        <input
+                            id="productName"
+                            type="text"
+                            placeholder="اسم المنتج"
+                            required
+                            maxlength="120"
+                        >
+                    </label>
+
+                    <label class="field">
+                        <span>سعر المنتج <b>*</b></span>
+                        <input
+                            id="productPrice"
+                            type="number"
+                            placeholder="0"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </label>
+
+                    <label class="field field-wide">
+                        <span>مكونات المنتج <b>*</b></span>
+                        <textarea
+                            id="productIngredients"
+                            rows="3"
+                            placeholder="اكتب مكونات المنتج..."
+                            required
+                        ></textarea>
+                    </label>
+
+                    <label class="field field-wide">
+                        <span>وصف المنتج <small>(اختياري)</small></span>
+                        <textarea
+                            id="productDescription"
+                            rows="3"
+                            placeholder="وصف إضافي للمنتج..."
+                        ></textarea>
+                    </label>
+
+                </div>
+
+                <div class="images-heading">
+                    <div>
+                        <span class="section-kicker">PRODUCT IMAGES</span>
+                        <h3>صور المنتج</h3>
+                    </div>
+                    <span class="optional-tag">اختياري</span>
+                </div>
+
+                <div class="image-grid">
+
+                    <label class="image-field">
+                        <span class="image-label">الصورة الأساسية</span>
+                        <span class="image-preview" id="previewMain">
+                            <span>＋</span>
+                            <small>اختر صورة</small>
+                        </span>
+                        <input type="file" id="imageMain" accept="image/*">
+                        <small class="file-name" id="nameMain">لم يتم اختيار صورة</small>
+                    </label>
+
+                    <label class="image-field">
+                        <span class="image-label">الصورة الثانوية الأولى</span>
+                        <span class="image-preview" id="previewSecond">
+                            <span>＋</span>
+                            <small>اختر صورة</small>
+                        </span>
+                        <input type="file" id="imageSecond" accept="image/*">
+                        <small class="file-name" id="nameSecond">لم يتم اختيار صورة</small>
+                    </label>
+
+                    <label class="image-field">
+                        <span class="image-label">الصورة الثانوية الثانية</span>
+                        <span class="image-preview" id="previewThird">
+                            <span>＋</span>
+                            <small>اختر صورة</small>
+                        </span>
+                        <input type="file" id="imageThird" accept="image/*">
+                        <small class="file-name" id="nameThird">لم يتم اختيار صورة</small>
+                    </label>
+
+                </div>
+
+                <p class="hint">
+                    يمكنك حفظ المنتج بدون صور، وإضافة الصور أو تغييرها لاحقاً عند التعديل.
+                </p>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" id="saveButton" type="submit">
+                        حفظ المنتج
+                    </button>
+
+                    <button class="btn btn-light hidden" id="cancelEdit" type="button">
+                        إلغاء التعديل
+                    </button>
+
+                    <button class="btn btn-light" id="resetForm" type="button">
+                        تفريغ الحقول
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Products List -->
+        <section class="panel list-panel">
+
+            <div class="panel-heading list-heading">
+                <div>
+                    <span class="section-kicker">SAVED PRODUCTS</span>
+                    <h2>المنتجات السابقة</h2>
+                </div>
+
+                <span class="count" id="productsCount">0 منتج</span>
+            </div>
+
+            <div class="search-row">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="ابحث برقم المنتج أو اسمه..."
+                >
+
+                <button
+                    id="refreshButton"
+                    class="refresh-btn"
+                    type="button"
+                    title="تحديث القائمة"
+                >↻</button>
+            </div>
+
+            <div id="productsList" class="products-list">
+                <div class="empty-state">جاري تحميل المنتجات...</div>
+            </div>
+
+        </section>
+
+    </section>
+
+    <footer>
+        ZONE <span>•</span> Restaurant Management
+    </footer>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
