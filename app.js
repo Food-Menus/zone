@@ -1,6 +1,6 @@
 
 /*
-  ضع رابط Web App المنشور من Google Apps Script هنا.
+  رابط Web App المنشور من Google Apps Script
 */
 const API_URL = "https://script.google.com/macros/s/AKfycbwiGVBrYhh6ufl_khDaKFP7RFosbmqCHtkrcMnByx0Qrgfl9GS-VQLjTkqKwD7-Sw/exec";
 
@@ -34,6 +34,8 @@ const imageFields = [
     }
 ];
 
+/* الرسائل */
+
 function showMessage(text, type = "success") {
     messageElement.textContent = text;
     messageElement.className = `message show ${type}`;
@@ -55,6 +57,8 @@ function checkApiUrl() {
         );
     }
 }
+
+/* الاتصال بـ Google Apps Script */
 
 async function apiRequest(action, data = {}) {
     checkApiUrl();
@@ -81,6 +85,68 @@ async function apiRequest(action, data = {}) {
     }
 
     return result;
+}
+
+/* معالجة روابط صور Google Drive */
+
+function getImageUrl(url) {
+    if (!url) return "";
+
+    return String(url)
+        .trim()
+        .replace(/&amp;/g, "&")
+        .replace(/\\&/g, "&");
+}
+
+function getImageFallbackUrls(url) {
+    const originalUrl = getImageUrl(url);
+
+    const match = originalUrl.match(/[?&]id=([^&]+)/);
+    const fileId = match
+        ? match[1]
+        : originalUrl.match(/\/d\/([^/]+)/)?.[1];
+
+    if (!fileId) {
+        return [originalUrl];
+    }
+
+    return [
+        originalUrl,
+        `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`,
+        `https://lh3.googleusercontent.com/d/${fileId}`
+    ];
+}
+
+function setImageWithFallback(img, url) {
+    const urls = getImageFallbackUrls(url);
+
+    img.dataset.imageUrls = JSON.stringify(urls);
+    img.dataset.imageIndex = "0";
+
+    img.src = urls[0];
+
+    img.onerror = function () {
+        const imageUrls = JSON.parse(
+            this.dataset.imageUrls || "[]"
+        );
+
+        let index = Number(this.dataset.imageIndex || 0) + 1;
+
+        if (index < imageUrls.length) {
+            this.dataset.imageIndex = String(index);
+            this.src = imageUrls[index];
+        } else {
+            this.onerror = null;
+
+            if (this.classList.contains("product-thumb")) {
+                this.outerHTML =
+                    '<div class="product-thumb placeholder">🍽</div>';
+            } else {
+                this.parentElement.innerHTML =
+                    '<span>⚠</span><small>تعذر عرض الصورة</small>';
+            }
+        }
+    };
 }
 
 /* عرض المنتجات */
@@ -120,13 +186,13 @@ function renderProducts(items) {
     }
 
     listElement.innerHTML = items.map(product => {
-
         const image = product.imageMain
             ? `<img
                 class="product-thumb"
-                src="${escapeAttribute(product.imageMain)}"
-                alt=""
-                onerror="this.outerHTML='<div class=&quot;product-thumb placeholder&quot;>🍽</div>'"
+                src="${escapeAttribute(getImageUrl(product.imageMain))}"
+                alt="${escapeAttribute(product.name || "صورة المنتج")}"
+                loading="lazy"
+                data-product-image="true"
               >`
             : '<div class="product-thumb placeholder">🍽</div>';
 
@@ -173,8 +239,12 @@ function renderProducts(items) {
 
             </article>
         `;
-
     }).join("");
+
+    // تفعيل عرض الصور بعد إنشاء عناصر المنتجات
+    listElement.querySelectorAll("[data-product-image]").forEach(img => {
+        setImageWithFallback(img, img.getAttribute("src"));
+    });
 }
 
 /* تنسيق السعر */
@@ -225,11 +295,9 @@ function showImagePreview(field, file) {
 }
 
 imageFields.forEach(field => {
-
     document.getElementById(field.input).addEventListener(
         "change",
         event => {
-
             const file = event.target.files[0];
 
             if (!file) return;
@@ -259,25 +327,20 @@ imageFields.forEach(field => {
             showImagePreview(field, file);
         }
     );
-
 });
 
 /* تحويل الصور إلى Base64 */
 
 function fileToBase64(file) {
-
     return new Promise((resolve, reject) => {
-
         const reader = new FileReader();
 
         reader.onload = () => {
-
             resolve({
                 name: file.name,
                 mimeType: file.type,
                 base64: String(reader.result).split(",")[1]
             });
-
         };
 
         reader.onerror = () => {
@@ -285,25 +348,20 @@ function fileToBase64(file) {
         };
 
         reader.readAsDataURL(file);
-
     });
-
 }
 
 /* جمع الصور المختارة */
 
 async function collectImages() {
-
     const result = {};
 
     for (const field of imageFields) {
-
         const file = document.getElementById(field.input).files[0];
 
         if (file) {
             result[field.key] = await fileToBase64(file);
         }
-
     }
 
     return result;
@@ -312,7 +370,6 @@ async function collectImages() {
 /* تجهيز المنتج للتعديل */
 
 function startEdit(id) {
-
     const product = products.find(
         item => String(item.id) === String(id)
     );
@@ -338,27 +395,23 @@ function startEdit(id) {
         product.description || "";
 
     imageFields.forEach(field => {
-
-        const url = product[field.key] || "";
-
+        const url = getImageUrl(product[field.key] || "");
         const preview = document.getElementById(field.preview);
 
         document.getElementById(field.input).value = "";
 
         if (url) {
-
             preview.innerHTML =
                 `<img src="${escapeAttribute(url)}" alt="صورة المنتج">`;
 
+            const img = preview.querySelector("img");
+            setImageWithFallback(img, url);
+
             document.getElementById(field.name).textContent =
                 "الصورة الحالية محفوظة";
-
         } else {
-
             resetImagePreview(field);
-
         }
-
     });
 
     document.getElementById("formTitle").textContent =
@@ -376,13 +429,11 @@ function startEdit(id) {
         behavior: "smooth",
         block: "start"
     });
-
 }
 
 /* تفريغ النموذج */
 
 function clearForm() {
-
     form.reset();
 
     document.getElementById("editId").value = "";
@@ -397,19 +448,16 @@ function clearForm() {
 
     document.getElementById("cancelEdit")
         .classList.add("hidden");
-
 }
 
 /* إضافة أو تعديل منتج */
 
 form.addEventListener("submit", async event => {
-
     event.preventDefault();
 
     const id = document.getElementById("editId").value;
 
     const product = {
-
         id,
 
         number: document.getElementById("productNumber")
@@ -426,7 +474,6 @@ form.addEventListener("submit", async event => {
 
         description: document.getElementById("productDescription")
             .value.trim()
-
     };
 
     if (
@@ -435,7 +482,6 @@ form.addEventListener("submit", async event => {
         !product.ingredients ||
         product.price === ""
     ) {
-
         showMessage(
             "رقم المنتج والاسم والسعر والمكونات حقول إجبارية.",
             "error"
@@ -448,7 +494,6 @@ form.addEventListener("submit", async event => {
         !Number.isFinite(Number(product.price)) ||
         Number(product.price) < 0
     ) {
-
         showMessage(
             "اكتب سعراً صحيحاً لا يقل عن صفر.",
             "error"
@@ -464,7 +509,6 @@ form.addEventListener("submit", async event => {
         : "جاري الحفظ...";
 
     try {
-
         const images = await collectImages();
 
         const action = id ? "update" : "add";
@@ -487,39 +531,30 @@ form.addEventListener("submit", async event => {
         await loadProducts(searchInput.value.trim());
 
     } catch (error) {
-
         showMessage(error.message, "error");
 
     } finally {
-
         saveButton.disabled = false;
 
         saveButton.textContent =
             document.getElementById("editId").value
                 ? "حفظ التعديلات"
                 : "حفظ المنتج";
-
     }
-
 });
 
 /* أزرار تعديل وحذف المنتجات */
 
 listElement.addEventListener("click", async event => {
-
     const editButton = event.target.closest("[data-edit]");
-
     const deleteButton = event.target.closest("[data-delete]");
 
     if (editButton) {
-
         startEdit(editButton.dataset.edit);
-
         return;
     }
 
     if (deleteButton) {
-
         const id = deleteButton.dataset.delete;
 
         const product = products.find(
@@ -536,7 +571,6 @@ listElement.addEventListener("click", async event => {
         deleteButton.disabled = true;
 
         try {
-
             await apiRequest("delete", { id });
 
             if (
@@ -550,29 +584,21 @@ listElement.addEventListener("click", async event => {
             await loadProducts(searchInput.value.trim());
 
         } catch (error) {
-
             showMessage(error.message, "error");
 
             deleteButton.disabled = false;
-
         }
-
     }
-
 });
 
 /* البحث */
 
 searchInput.addEventListener("input", () => {
-
     clearTimeout(searchTimer);
 
     searchTimer = setTimeout(() => {
-
         loadProducts(searchInput.value.trim());
-
     }, 300);
-
 });
 
 /* تحديث القائمة */
