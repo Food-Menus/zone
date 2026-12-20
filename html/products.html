@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة المنتجات</title>
+  <link rel="stylesheet" href="../css/products.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html">العودة للرئيسية</a>
+    <h1>إدارة المنتجات</h1>
+  </header>
+
+  <main>
+    <!-- الجزء الأول: إضافة / تعديل منتج -->
+    <section id="form-section">
+      <h2 id="form-title">إضافة منتج جديد</h2>
+      <form id="product-form">
+        <div class="field">
+          <label for="product-id">رقم المنتج (تلقائي)</label>
+          <input type="text" id="product-id" readonly>
+        </div>
+
+        <div class="field">
+          <label for="product-name">اسم المنتج</label>
+          <input type="text" id="product-name" required>
+        </div>
+
+        <div class="field">
+          <label for="product-price">سعر المنتج</label>
+          <input type="number" id="product-price" step="0.01" min="0" required>
+        </div>
+
+        <div class="field">
+          <label for="product-description">وصف المنتج (اختياري)</label>
+          <textarea id="product-description" rows="2"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="product-ingredients">مكونات المنتج</label>
+          <textarea id="product-ingredients" rows="3"></textarea>
+        </div>
+
+        <div class="images-group">
+          <div class="image-box">
+            <label for="main-image">الصورة الأساسية</label>
+            <input type="file" id="main-image" accept="image/*">
+            <img id="preview-main" class="preview" alt="معاينة الصورة الأساسية" hidden>
+          </div>
+
+          <div class="image-box">
+            <label for="sub-image-1">صورة ثانوية أولى</label>
+            <input type="file" id="sub-image-1" accept="image/*">
+            <img id="preview-sub1" class="preview" alt="معاينة الصورة الثانوية الأولى" hidden>
+          </div>
+
+          <div class="image-box">
+            <label for="sub-image-2">صورة ثانوية ثانية</label>
+            <input type="file" id="sub-image-2" accept="image/*">
+            <img id="preview-sub2" class="preview" alt="معاينة الصورة الثانوية الثانية" hidden>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn">حفظ المنتج</button>
+          <button type="button" id="cancel-edit-btn" hidden>إلغاء التعديل</button>
+        </div>
+      </form>
+      <p id="status-msg"></p>
+    </section>
+
+    <!-- الجزء الثاني: جدول المنتجات -->
+    <section id="table-section">
+      <h2>المنتجات المحفوظة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم المنتج</th>
+              <th>اسم المنتج</th>
+              <th>السعر</th>
+              <th>عدد الصور</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody">
+            <tr><td colspan="5">جاري التحميل...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/products.js"></script>
+</body>
+</html>
