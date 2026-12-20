@@ -1,12 +1,13 @@
-// حط هنا رابط الـ Web App اللي طلعلك من Google Apps Script
+// ضع هنا رابط الـ Web App الخاص بـ Google Apps Script
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwiGVBrYhh6ufl_khDaKFP7RFosbmqCHtkrcMnByx0Qrgfl9GS-VQLjTkqKwD7-Sw/exec';
 
 let productsList = [];
 let editingProduct = null;
 
-// عناصر الفورم
+// عناصر النموذج
 const form = document.getElementById('product-form');
 const formTitle = document.getElementById('form-title');
+const modeBadge = document.getElementById('mode-badge');
 const idInput = document.getElementById('product-id');
 const nameInput = document.getElementById('product-name');
 const priceInput = document.getElementById('product-price');
@@ -17,16 +18,87 @@ const mainImgInput = document.getElementById('main-image');
 const sub1ImgInput = document.getElementById('sub-image-1');
 const sub2ImgInput = document.getElementById('sub-image-2');
 
-const previewMain = document.getElementById('preview-main');
-const previewSub1 = document.getElementById('preview-sub1');
-const previewSub2 = document.getElementById('preview-sub2');
+const previewSpecs = [
+  { input: mainImgInput, img: document.getElementById('preview-main'), empty: document.getElementById('empty-main') },
+  { input: sub1ImgInput, img: document.getElementById('preview-sub1'), empty: document.getElementById('empty-sub1') },
+  { input: sub2ImgInput, img: document.getElementById('preview-sub2'), empty: document.getElementById('empty-sub2') }
+];
 
 const submitBtn = document.getElementById('submit-btn');
 const cancelEditBtn = document.getElementById('cancel-edit-btn');
 const statusMsg = document.getElementById('status-msg');
 const tbody = document.getElementById('products-tbody');
+const resultsCount = document.getElementById('results-count');
 
-// توليد رقم منتج بسيط (مثلاً 1001, 1002...)
+// عناصر البحث
+const searchInput = document.getElementById('search-input');
+const clearSearchBtn = document.getElementById('clear-search-btn');
+
+// عناصر المودال
+const modal = document.getElementById('images-modal');
+const modalTitle = document.getElementById('modal-title');
+const modalImagesGrid = document.getElementById('modal-images-grid');
+const closeModalBtn = document.getElementById('close-modal-btn');
+const modalBackdrop = document.getElementById('modal-backdrop');
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// استخراج ID ملف Google Drive من أي صيغة رابط
+function extractDriveId(url) {
+  if (!url) return '';
+  const str = String(url).trim();
+  const byIdParam = str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (byIdParam) return byIdParam[1];
+  const byPath = str.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (byPath) return byPath[1];
+  if (/^[a-zA-Z0-9_-]{20,}$/.test(str)) return str;
+  return '';
+}
+
+function getImageCandidates(url) {
+  const clean = String(url || '').trim();
+  if (!clean) return [];
+  const fileId = extractDriveId(clean);
+  if (!fileId) return [clean];
+
+  return [
+    `https://lh3.googleusercontent.com/d/${fileId}=w1000`,
+    `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`,
+    clean
+  ];
+}
+
+// تحميل صورة مع تجربة بدائل تلقائية لتجنب أيقونة الصورة المكسورة
+function loadImageWithFallback(imgEl, url, onAllFailed) {
+  const candidates = getImageCandidates(url);
+  if (!candidates.length) {
+    imgEl.removeAttribute('src');
+    imgEl.hidden = true;
+    if (onAllFailed) onAllFailed();
+    return;
+  }
+
+  let idx = 0;
+  imgEl.hidden = false;
+  imgEl.onerror = () => {
+    idx += 1;
+    if (idx < candidates.length) {
+      imgEl.src = candidates[idx];
+    } else {
+      imgEl.hidden = true;
+      if (onAllFailed) onAllFailed();
+    }
+  };
+  imgEl.src = candidates[0];
+}
+
 function generateNextId() {
   if (!productsList.length) return '1001';
   const maxId = productsList.reduce((max, p) => {
@@ -36,7 +108,6 @@ function generateNextId() {
   return String(maxId + 1);
 }
 
-// تحويل الصورة لـ Base64 للرفع
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
     if (!file) return resolve(null);
@@ -47,41 +118,61 @@ function fileToBase64(file) {
   });
 }
 
-// معاينة الصورة فور اختيارها
-function bindPreview(input, imgEl) {
-  input.addEventListener('change', () => {
-    const file = input.files[0];
-    if (file) {
-      imgEl.src = URL.createObjectURL(file);
-      imgEl.hidden = false;
-    } else {
-      imgEl.src = '';
-      imgEl.hidden = true;
-    }
+function setPreviewState(spec, urlOrObjectUrl) {
+  if (!urlOrObjectUrl) {
+    spec.img.src = '';
+    spec.img.hidden = true;
+    spec.empty.hidden = false;
+    spec.empty.textContent = 'لا توجد صورة';
+    return;
+  }
+
+  if (urlOrObjectUrl.startsWith('blob:')) {
+    spec.img.onerror = null;
+    spec.img.src = urlOrObjectUrl;
+    spec.img.hidden = false;
+    spec.empty.hidden = true;
+    return;
+  }
+
+  spec.empty.hidden = false;
+  spec.empty.textContent = 'جاري تحميل الصورة...';
+  loadImageWithFallback(spec.img, urlOrObjectUrl, () => {
+    spec.empty.hidden = false;
+    spec.empty.textContent = 'تعذر عرض الصورة (تحقق من صلاحية الملف)';
   });
 }
 
-bindPreview(mainImgInput, previewMain);
-bindPreview(sub1ImgInput, previewSub1);
-bindPreview(sub2ImgInput, previewSub2);
+previewSpecs.forEach(spec => {
+  spec.input.addEventListener('change', () => {
+    const file = spec.input.files[0];
+    if (file) {
+      setPreviewState(spec, URL.createObjectURL(file));
+    } else if (editingProduct) {
+      const key = spec.input.id === 'main-image' ? 'mainImage' : spec.input.id === 'sub-image-1' ? 'subImage1' : 'subImage2';
+      setPreviewState(spec, editingProduct[key] || '');
+    } else {
+      setPreviewState(spec, '');
+    }
+  });
+});
 
-function setStatus(text, isError = false) {
+function setStatus(text, type = '') {
   statusMsg.textContent = text;
-  statusMsg.style.color = isError ? 'red' : 'green';
+  statusMsg.className = `status ${type}`.trim();
 }
 
-// جلب المنتجات من Google Sheet
 async function fetchProducts() {
   tbody.innerHTML = '<tr><td colspan="5">جاري التحميل...</td></tr>';
   try {
     const res = await fetch(`${SCRIPT_URL}?action=getAll`);
     const json = await res.json();
     if (json.success) {
-      productsList = json.data || [];
+      productsList = Array.isArray(json.data) ? json.data : [];
       renderTable();
       if (!editingProduct) idInput.value = generateNextId();
     } else {
-      tbody.innerHTML = `<tr><td colspan="5">${json.message}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5">${escapeHtml(json.message || 'تعذر التحميل')}</td></tr>`;
     }
   } catch (err) {
     tbody.innerHTML = '<tr><td colspan="5">حصل خطأ في تحميل البيانات</td></tr>';
@@ -89,29 +180,123 @@ async function fetchProducts() {
   }
 }
 
-// عرض الجدول
+function getFilteredProducts() {
+  const q = searchInput.value.trim().toLowerCase();
+  if (!q) return productsList;
+
+  return productsList.filter(p => {
+    const hay = [p.id, p.name, p.price, p.ingredients, p.description]
+      .map(v => String(v ?? '').toLowerCase())
+      .join(' ');
+    return hay.includes(q);
+  });
+}
+
 function renderTable() {
+  const query = searchInput.value.trim();
+  clearSearchBtn.hidden = !query;
+
+  const list = getFilteredProducts();
+  resultsCount.textContent = query
+    ? `${list.length} نتيجة من أصل ${productsList.length}`
+    : `${productsList.length} منتج`;
+
   if (!productsList.length) {
     tbody.innerHTML = '<tr><td colspan="5">لا توجد منتجات مضافة حتى الآن</td></tr>';
     return;
   }
 
-  tbody.innerHTML = productsList.map(p => {
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="5">لا توجد منتجات مطابقة للحرف أو الكلمة المدخلة</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = list.map(p => {
     const imgCount = [p.mainImage, p.subImage1, p.subImage2].filter(Boolean).length;
+    const safeId = escapeHtml(p.id);
     return `
       <tr>
-        <td>${p.id}</td>
-        <td>${p.name}</td>
-        <td>${p.price}</td>
-        <td>${imgCount} / 3</td>
+        <td>${safeId}</td>
+        <td>${escapeHtml(p.name)}</td>
+        <td>${escapeHtml(p.price)}</td>
         <td>
-          <button type="button" onclick="startEdit('${p.id}')">تعديل</button>
-          <button type="button" onclick="deleteProduct('${p.id}')">حذف</button>
+          <button type="button" class="img-pill-btn" onclick="openImagesModal('${safeId}')">
+            ${imgCount} / 3 عرض
+          </button>
+        </td>
+        <td>
+          <div class="row-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="startEdit('${safeId}')">تعديل</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct('${safeId}')">حذف</button>
+          </div>
         </td>
       </tr>
     `;
   }).join('');
 }
+
+// فتح النافذة المنبثقة للصور الثلاثة
+window.openImagesModal = function (id) {
+  const product = productsList.find(p => String(p.id) === String(id));
+  if (!product) return;
+
+  modalTitle.textContent = `صور المنتج: ${product.name} (#${product.id})`;
+  modalImagesGrid.innerHTML = '';
+
+  const slots = [
+    { label: 'الصورة الأساسية', url: product.mainImage },
+    { label: 'صورة ثانوية أولى', url: product.subImage1 },
+    { label: 'صورة ثانوية ثانية', url: product.subImage2 }
+  ];
+
+  slots.forEach(slot => {
+    const card = document.createElement('div');
+    card.className = 'modal-card';
+
+    const title = document.createElement('div');
+    title.className = 'modal-card-label';
+    title.textContent = slot.label;
+    card.appendChild(title);
+
+    if (!slot.url) {
+      const missing = document.createElement('div');
+      missing.className = 'modal-missing';
+      missing.textContent = 'غير مرفوعة';
+      card.appendChild(missing);
+    } else {
+      const img = document.createElement('img');
+      img.alt = slot.label;
+      const fallbackBox = document.createElement('div');
+      fallbackBox.className = 'modal-missing';
+      fallbackBox.textContent = 'تعذر عرض الصورة';
+      fallbackBox.hidden = true;
+
+      loadImageWithFallback(img, slot.url, () => {
+        fallbackBox.hidden = false;
+      });
+
+      card.appendChild(img);
+      card.appendChild(fallbackBox);
+    }
+
+    modalImagesGrid.appendChild(card);
+  });
+
+  modal.hidden = false;
+  modal.setAttribute('aria-hidden', 'false');
+};
+
+function closeModal() {
+  modal.hidden = true;
+  modal.setAttribute('aria-hidden', 'true');
+  modalImagesGrid.innerHTML = '';
+}
+
+closeModalBtn.addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', closeModal);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !modal.hidden) closeModal();
+});
 
 // بدء التعديل
 window.startEdit = function (id) {
@@ -120,6 +305,8 @@ window.startEdit = function (id) {
 
   editingProduct = product;
   formTitle.textContent = 'تعديل منتج';
+  modeBadge.textContent = `تعديل #${product.id}`;
+  modeBadge.classList.add('editing');
   submitBtn.textContent = 'حفظ التعديلات';
   cancelEditBtn.hidden = false;
 
@@ -129,46 +316,34 @@ window.startEdit = function (id) {
   descInput.value = product.description || '';
   ingredientsInput.value = product.ingredients || '';
 
-  // تصفير inputs الملفات وعرض الصور الحالية لو موجودة
   mainImgInput.value = '';
   sub1ImgInput.value = '';
   sub2ImgInput.value = '';
 
-  showExistingPreview(previewMain, product.mainImage);
-  showExistingPreview(previewSub1, product.subImage1);
-  showExistingPreview(previewSub2, product.subImage2);
+  setPreviewState(previewSpecs[0], product.mainImage || '');
+  setPreviewState(previewSpecs[1], product.subImage1 || '');
+  setPreviewState(previewSpecs[2], product.subImage2 || '');
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
-function showExistingPreview(imgEl, url) {
-  if (url) {
-    imgEl.src = url;
-    imgEl.hidden = false;
-  } else {
-    imgEl.src = '';
-    imgEl.hidden = true;
-  }
-}
-
-// إلغاء التعديل وإعادة الفورم للوضع الافتراضي
 function resetForm() {
   editingProduct = null;
   form.reset();
   formTitle.textContent = 'إضافة منتج جديد';
+  modeBadge.textContent = 'وضع الإضافة';
+  modeBadge.classList.remove('editing');
   submitBtn.textContent = 'حفظ المنتج';
   cancelEditBtn.hidden = true;
   idInput.value = generateNextId();
-
-  [previewMain, previewSub1, previewSub2].forEach(img => {
-    img.src = '';
-    img.hidden = true;
-  });
+  previewSpecs.forEach(spec => setPreviewState(spec, ''));
 }
 
-cancelEditBtn.addEventListener('click', resetForm);
+cancelEditBtn.addEventListener('click', () => {
+  resetForm();
+  setStatus('');
+});
 
-// حذف منتج
 window.deleteProduct = async function (id) {
   if (!confirm('متأكد إنك عاوز تحذف المنتج ده؟')) return;
   setStatus('جاري الحذف...');
@@ -180,19 +355,18 @@ window.deleteProduct = async function (id) {
     });
     const json = await res.json();
     if (json.success) {
-      setStatus('تم الحذف بنجاح');
+      setStatus('تم الحذف بنجاح', 'ok');
       if (editingProduct && String(editingProduct.id) === String(id)) resetForm();
       await fetchProducts();
     } else {
-      setStatus(json.message || 'فشل الحذف', true);
+      setStatus(json.message || 'فشل الحذف', 'err');
     }
   } catch (err) {
-    setStatus('حصل خطأ أثناء الحذف', true);
+    setStatus('حصل خطأ أثناء الحذف', 'err');
     console.error(err);
   }
 };
 
-// حفظ منتج جديد أو حفظ تعديل
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   submitBtn.disabled = true;
@@ -228,19 +402,27 @@ form.addEventListener('submit', async (e) => {
 
     const json = await res.json();
     if (json.success) {
-      setStatus(json.message);
+      setStatus(json.message, 'ok');
       resetForm();
       await fetchProducts();
     } else {
-      setStatus(json.message || 'حصل خطأ', true);
+      setStatus(json.message || 'حصل خطأ', 'err');
     }
   } catch (err) {
-    setStatus('فشل الاتصال بالسيرفر', true);
+    setStatus('فشل الاتصال بالسيرفر', 'err');
     console.error(err);
   } finally {
     submitBtn.disabled = false;
   }
 });
 
-// تشغيل أولي
+// بحث لحظي مع أول حرف
+searchInput.addEventListener('input', renderTable);
+
+clearSearchBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  renderTable();
+  searchInput.focus();
+});
+
 fetchProducts();
