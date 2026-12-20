@@ -75,28 +75,54 @@ function getImageCandidates(url) {
   ];
 }
 
-// تحميل صورة مع تجربة بدائل تلقائية لتجنب أيقونة الصورة المكسورة
-function loadImageWithFallback(imgEl, url, onAllFailed) {
+// تحميل صورة مع إدارة دقيقة لحالات: تحميل / نجاح / فشل
+function loadImageWithFallback(imgEl, url, { onLoading, onLoaded, onError } = {}) {
   const candidates = getImageCandidates(url);
+
+  imgEl.onload = null;
+  imgEl.onerror = null;
+
   if (!candidates.length) {
     imgEl.removeAttribute('src');
     imgEl.hidden = true;
-    if (onAllFailed) onAllFailed();
+    if (onError) onError();
     return;
   }
 
   let idx = 0;
-  imgEl.hidden = false;
-  imgEl.onerror = () => {
-    idx += 1;
-    if (idx < candidates.length) {
-      imgEl.src = candidates[idx];
-    } else {
+  let settled = false;
+
+  imgEl.hidden = true;
+  if (onLoading) onLoading();
+
+  const tryNext = () => {
+    if (settled) return;
+
+    if (idx >= candidates.length) {
+      settled = true;
+      imgEl.removeAttribute('src');
       imgEl.hidden = true;
-      if (onAllFailed) onAllFailed();
+      if (onError) onError();
+      return;
     }
+
+    const currentUrl = candidates[idx++];
+    imgEl.onload = () => {
+      if (settled) return;
+      settled = true;
+      imgEl.hidden = false;
+      if (onLoaded) onLoaded();
+    };
+
+    imgEl.onerror = () => {
+      if (settled) return;
+      tryNext();
+    };
+
+    imgEl.src = currentUrl;
   };
-  imgEl.src = candidates[0];
+
+  tryNext();
 }
 
 function generateNextId() {
@@ -119,8 +145,11 @@ function fileToBase64(file) {
 }
 
 function setPreviewState(spec, urlOrObjectUrl) {
+  spec.img.onload = null;
+  spec.img.onerror = null;
+
   if (!urlOrObjectUrl) {
-    spec.img.src = '';
+    spec.img.removeAttribute('src');
     spec.img.hidden = true;
     spec.empty.hidden = false;
     spec.empty.textContent = 'لا توجد صورة';
@@ -128,18 +157,34 @@ function setPreviewState(spec, urlOrObjectUrl) {
   }
 
   if (urlOrObjectUrl.startsWith('blob:')) {
-    spec.img.onerror = null;
-    spec.img.src = urlOrObjectUrl;
-    spec.img.hidden = false;
     spec.empty.hidden = true;
+    spec.img.hidden = false;
+    spec.img.onload = () => {
+      spec.empty.hidden = true;
+      spec.img.hidden = false;
+    };
+    spec.img.onerror = () => {
+      spec.img.hidden = true;
+      spec.empty.hidden = false;
+      spec.empty.textContent = 'تعذر عرض الصورة المختارة';
+    };
+    spec.img.src = urlOrObjectUrl;
     return;
   }
 
-  spec.empty.hidden = false;
-  spec.empty.textContent = 'جاري تحميل الصورة...';
-  loadImageWithFallback(spec.img, urlOrObjectUrl, () => {
-    spec.empty.hidden = false;
-    spec.empty.textContent = 'تعذر عرض الصورة (تحقق من صلاحية الملف)';
+  loadImageWithFallback(spec.img, urlOrObjectUrl, {
+    onLoading: () => {
+      spec.empty.hidden = false;
+      spec.empty.textContent = 'جاري تحميل الصورة...';
+    },
+    onLoaded: () => {
+      spec.empty.hidden = true;
+      spec.img.hidden = false;
+    },
+    onError: () => {
+      spec.empty.hidden = false;
+      spec.empty.textContent = 'تعذر عرض الصورة (تحقق من صلاحية الملف)';
+    }
   });
 }
 
@@ -258,28 +303,48 @@ window.openImagesModal = function (id) {
     title.textContent = slot.label;
     card.appendChild(title);
 
+    const media = document.createElement('div');
+    media.className = 'modal-media';
+
     if (!slot.url) {
       const missing = document.createElement('div');
-      missing.className = 'modal-missing';
+      missing.className = 'modal-state';
       missing.textContent = 'غير مرفوعة';
-      card.appendChild(missing);
-    } else {
-      const img = document.createElement('img');
-      img.alt = slot.label;
-      const fallbackBox = document.createElement('div');
-      fallbackBox.className = 'modal-missing';
-      fallbackBox.textContent = 'تعذر عرض الصورة';
-      fallbackBox.hidden = true;
-
-      loadImageWithFallback(img, slot.url, () => {
-        fallbackBox.hidden = false;
-      });
-
-      card.appendChild(img);
-      card.appendChild(fallbackBox);
+      media.appendChild(missing);
+      card.appendChild(media);
+      modalImagesGrid.appendChild(card);
+      return;
     }
 
+    const img = document.createElement('img');
+    img.alt = slot.label;
+    img.hidden = true;
+
+    const stateEl = document.createElement('div');
+    stateEl.className = 'modal-state';
+    stateEl.textContent = 'جاري تحميل الصورة...';
+
+    media.appendChild(img);
+    media.appendChild(stateEl);
+    card.appendChild(media);
     modalImagesGrid.appendChild(card);
+
+    loadImageWithFallback(img, slot.url, {
+      onLoading: () => {
+        stateEl.hidden = false;
+        stateEl.className = 'modal-state';
+        stateEl.textContent = 'جاري تحميل الصورة...';
+      },
+      onLoaded: () => {
+        stateEl.hidden = true;
+        img.hidden = false;
+      },
+      onError: () => {
+        stateEl.hidden = false;
+        stateEl.className = 'modal-state error';
+        stateEl.textContent = 'تعذر عرض الصورة';
+      }
+    });
   });
 
   modal.hidden = false;
