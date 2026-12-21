@@ -37,30 +37,58 @@ function addToCart(product) {
   saveCart(cart);
 }
 
+// تحويل رد Google Sheets gviz إلى Array من المنتجات
+function parseGvizJson(text) {
+  const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?/);
+  if (!match) throw new Error('تنسيق رد Google Sheets غير متوقع');
+
+  const json = JSON.parse(match[1]);
+  const cols = json.table.cols.map(c => (c.label || '').trim());
+  const rows = json.table.rows || [];
+
+  return rows
+    .map(r => {
+      const obj = {};
+      cols.forEach((colName, i) => {
+        if (!colName) return;
+        const cell = r.c[i];
+        obj[colName] = cell && cell.v !== null && cell.v !== undefined ? cell.v : '';
+      });
+      return obj;
+    })
+    .filter(p => p.id !== '' || p.name !== ''); // تجاهل الصفوف الفاضية
+}
+
 async function loadProducts() {
   const grid = document.getElementById('products-grid');
-  let products = APP_CONFIG.FALLBACK_PRODUCTS;
+  grid.innerHTML = '<p class="loading-text">جاري تحميل المنتجات من الشيت...</p>';
 
-  if (APP_CONFIG.PRODUCTS_API_URL) {
-    try {
-      const res = await fetch(APP_CONFIG.PRODUCTS_API_URL);
-      const data = await res.json();
-      if (Array.isArray(data)) {
-        products = data;
-      } else if (Array.isArray(data.products)) {
-        products = data.products;
-      }
-    } catch (err) {
-      console.error('Error fetching products:', err);
-    }
+  const sheetParam = APP_CONFIG.PRODUCTS_SHEET_NAME
+    ? `&sheet=${encodeURIComponent(APP_CONFIG.PRODUCTS_SHEET_NAME)}`
+    : '';
+  const url = `https://docs.google.com/spreadsheets/d/${APP_CONFIG.PRODUCTS_SHEET_ID}/gviz/tq?tqx=out:json${sheetParam}`;
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('تعذر الوصول للشيت');
+
+    const text = await res.text();
+    const products = parseGvizJson(text);
+    renderProducts(products, grid);
+  } catch (err) {
+    console.error('Error fetching products from sheet:', err);
+    grid.innerHTML = `
+      <p class="loading-text">
+        تعذر تحميل المنتجات من Google Sheet. تأكد إن الشيت متشارك بصلاحية
+        <strong>Anyone with the link (Viewer)</strong>.
+      </p>
+    `;
   }
-
-  renderProducts(products, grid);
 }
 
 function renderProducts(products, grid) {
   if (!products.length) {
-    grid.innerHTML = '<p class="loading-text">لا توجد منتجات حالياً.</p>';
+    grid.innerHTML = '<p class="loading-text">الشيت لا يحتوي على منتجات حالياً.</p>';
     return;
   }
 
