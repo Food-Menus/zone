@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنيو - عرض المنتجات</title>
+  <link rel="stylesheet" href="../css/menu.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <h1>قائمة المنتجات</h1>
+      <a href="orders-manager.html" class="manager-link">إدارة الطلبات</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="products-grid" class="products-grid">
+      <p class="loading-text">جاري تحميل المنتجات...</p>
+    </div>
+  </main>
+
+  <!-- أيقونة السلة الطايرة -->
+  <a href="order.html" class="floating-cart" id="floating-cart" title="إتمام الطلب">
+    <span class="cart-icon">🛒</span>
+    <span class="cart-count" id="cart-count">0</span>
+    <span class="cart-label">إتمام الطلب</span>
+  </a>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/menu.js"></script>
+</body>
+</html>
