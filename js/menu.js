@@ -37,7 +37,60 @@ function addToCart(product) {
   saveCart(cart);
 }
 
-// تحويل رد Google Sheets gviz إلى Array من المنتجات
+function extractDriveId(url = '') {
+  const str = String(url).trim();
+  if (!str) return '';
+
+  const patterns = [
+    /[?&]id=([a-zA-Z0-9_-]{10,})/,
+    /\/d\/([a-zA-Z0-9_-]{10,})/,
+    /\/file\/d\/([a-zA-Z0-9_-]{10,})/
+  ];
+
+  for (const pattern of patterns) {
+    const match = str.match(pattern);
+    if (match && match[1]) return match[1];
+  }
+  return '';
+}
+
+function normalizeImageUrl(url = '') {
+  const id = extractDriveId(url);
+  if (id) {
+    return `https://lh3.googleusercontent.com/d/${id}`;
+  }
+  return String(url).trim();
+}
+
+function escapeAttr(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+window.handleImageError = function (imgEl, originalUrl = '') {
+  const step = Number(imgEl.dataset.fallbackStep || 0);
+  const id = extractDriveId(originalUrl || imgEl.dataset.rawSrc || '');
+
+  if (step === 0 && id) {
+    imgEl.dataset.fallbackStep = '1';
+    imgEl.src = `https://drive.google.com/thumbnail?id=${id}&sz=w1000`;
+    return;
+  }
+
+  if (step === 1 && id) {
+    imgEl.dataset.fallbackStep = '2';
+    imgEl.src = `https://drive.google.com/uc?export=view&id=${id}`;
+    return;
+  }
+
+  imgEl.onerror = null;
+  imgEl.style.opacity = '0.45';
+};
+
 function parseGvizJson(text) {
   const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?/);
   if (!match) throw new Error('تنسيق رد Google Sheets غير متوقع');
@@ -51,12 +104,12 @@ function parseGvizJson(text) {
       const obj = {};
       cols.forEach((colName, i) => {
         if (!colName) return;
-        const cell = r.c[i];
+        const cell = r.c && r.c[i];
         obj[colName] = cell && cell.v !== null && cell.v !== undefined ? cell.v : '';
       });
       return obj;
     })
-    .filter(p => p.id !== '' || p.name !== ''); // تجاهل الصفوف الفاضية
+    .filter(p => p.id !== '' || p.name !== '');
 }
 
 async function loadProducts() {
@@ -93,19 +146,39 @@ function renderProducts(products, grid) {
   }
 
   grid.innerHTML = products.map((p, idx) => {
-    const imgs = [p.mainImage, p.subImage1, p.subImage2].filter(Boolean);
-    const thumbsHtml = imgs.map((src, i) => `
+    const rawImgs = [p.mainImage, p.subImage1, p.subImage2].filter(Boolean);
+    const imgs = rawImgs.map(src => ({
+      raw: String(src).trim(),
+      view: normalizeImageUrl(src)
+    }));
+
+    const thumbsHtml = imgs.map((imgObj, i) => `
       <img
-        src="${src}"
-        alt="${p.name}"
+        src="${escapeAttr(imgObj.view)}"
+        data-raw-src="${escapeAttr(imgObj.raw)}"
+        alt="${escapeAttr(p.name)}"
         class="thumb-img ${i === 0 ? 'active' : ''}"
-        onclick="switchImage(${idx}, '${src}', this)"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        onerror="handleImageError(this, this.dataset.rawSrc)"
+        onclick="switchImage(${idx}, this.dataset.rawSrc, this)"
       />
     `).join('');
 
+    const mainSrc = imgs[0] ? imgs[0].view : '';
+    const mainRaw = imgs[0] ? imgs[0].raw : '';
+
     return `
       <article class="product-card">
-        <img id="main-img-${idx}" src="${p.mainImage || ''}" alt="${p.name}" class="product-main-img" />
+        <img
+          id="main-img-${idx}"
+          src="${escapeAttr(mainSrc)}"
+          data-raw-src="${escapeAttr(mainRaw)}"
+          alt="${escapeAttr(p.name)}"
+          class="product-main-img"
+          referrerpolicy="no-referrer"
+          onerror="handleImageError(this, this.dataset.rawSrc)"
+        />
         <div class="thumbs-row">${thumbsHtml}</div>
         <div class="product-body">
           <div class="product-title-row">
@@ -132,9 +205,13 @@ function renderProducts(products, grid) {
   });
 }
 
-window.switchImage = function (cardIdx, src, el) {
+window.switchImage = function (cardIdx, rawSrc, el) {
   const mainImg = document.getElementById(`main-img-${cardIdx}`);
-  if (mainImg) mainImg.src = src;
+  if (mainImg) {
+    mainImg.dataset.fallbackStep = '0';
+    mainImg.dataset.rawSrc = rawSrc;
+    mainImg.src = normalizeImageUrl(rawSrc);
+  }
   el.parentElement.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
 };
