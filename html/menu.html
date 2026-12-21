@@ -3,21 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المنيو - عرض المنتجات</title>
+  <title>المنيو - العروض والمنتجات</title>
   <link rel="stylesheet" href="../css/menu.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-content">
-      <h1>قائمة المنتجات</h1>
+      <h1>قائمة الطعام والعروض</h1>
       <a href="orders-manager.html" class="manager-link">إدارة الطلبات</a>
     </div>
   </header>
 
   <main class="container">
-    <div id="products-grid" class="products-grid">
-      <p class="loading-text">جاري تحميل المنتجات...</p>
-    </div>
+    <!-- 1. قسم البحث (أول جزء) -->
+    <section class="search-section">
+      <div class="search-box">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="ابحث عن منتج أو عرض... (مثال: برجر، صحاب)"
+          autocomplete="off"
+        />
+        <button id="clear-search" class="clear-search-btn" title="مسح البحث" style="display: none;">✕</button>
+      </div>
+      <!-- نتائج البحث تظهر هنا مباشرة لما تكتب -->
+      <div id="search-results-container" class="search-results-container" style="display: none;">
+        <h3 class="section-subtitle">نتائج البحث</h3>
+        <div id="search-results-grid" class="search-results-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. قسم العروض (سلايدر كبير بيقلب لوحده) -->
+    <section id="offers-section" class="offers-section">
+      <div class="section-header-row">
+        <h2 class="section-title">🔥 العروض المميزة</h2>
+      </div>
+      <div class="offers-slider-wrapper" id="offers-slider-wrapper">
+        <button class="slider-btn prev-btn" id="offers-prev" aria-label="العرض السابق">❮</button>
+        <div class="offers-track" id="offers-track">
+          <p class="loading-text">جاري تحميل العروض...</p>
+        </div>
+        <button class="slider-btn next-btn" id="offers-next" aria-label="العرض التالي">❯</button>
+      </div>
+      <div class="slider-dots" id="offers-dots"></div>
+    </section>
+
+    <!-- 3. قسم التصفية (الكل / منتجات / عروض) -->
+    <section class="filter-section">
+      <span class="filter-label">تصفية:</span>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="products">منتجات فقط</button>
+        <button class="filter-btn" data-filter="offers">عروض فقط</button>
+      </div>
+    </section>
+
+    <!-- 4. قسم المنتجات (أو العروض عند الفلترة) + الترقيم -->
+    <section id="catalog-section" class="catalog-section">
+      <h2 class="section-title" id="catalog-title">المنتجات</h2>
+      <div id="products-grid" class="products-grid">
+        <p class="loading-text">جاري تحميل المنتجات...</p>
+      </div>
+      <!-- مربعات الصفحات 1 2 3 4 -->
+      <div id="pagination-container" class="pagination-container"></div>
+    </section>
   </main>
 
   <!-- أيقونة السلة الطايرة -->
