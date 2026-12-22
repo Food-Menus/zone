@@ -1,4 +1,6 @@
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwowz3CkoQtuu0AhlizVp0Ki4nuhVizqN2SBa_KLyb5NhuKW5WdKkQyD65CuabcZllE/exec';
+const SCRIPT_URL =
+  (window.APP_CONFIG && window.APP_CONFIG.OFFERS_API_URL) ||
+  'https://script.google.com/macros/s/AKfycbwowz3CkoQtuu0AhlizVp0Ki4nuhVizqN2SBa_KLyb5NhuKW5WdKkQyD65CuabcZllE/exec';
 
 let offersList = [];
 let isEditMode = false;
@@ -23,7 +25,6 @@ const modalImagesGrid = document.getElementById('modalImagesGrid');
 const closeModalBtn = document.getElementById('closeModalBtn');
 const closeModalBackdrop = document.getElementById('closeModalBackdrop');
 
-// تشغيل الصفحة
 document.addEventListener('DOMContentLoaded', () => {
   setupImageInput('img1', 'preview1');
   setupImageInput('img2', 'preview2');
@@ -31,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchOffers();
 });
 
-// قراءة الصورة وتحويلها لـ Base64 مع معاينة فورية
 function setupImageInput(inputId, previewId) {
   const input = document.getElementById(inputId);
   const preview = document.getElementById(previewId);
@@ -49,7 +49,6 @@ function setupImageInput(inputId, previewId) {
   });
 }
 
-// توليد رقم عرض تلقائي غير مكرر من البيانات المحملة
 function getNextOfferId() {
   let maxNum = 1000;
   offersList.forEach(o => {
@@ -62,16 +61,16 @@ function getNextOfferId() {
   return `OFF-${maxNum + 1}`;
 }
 
-function setStatus(msg, color = '#00d4ff') {
+function setStatus(msg, color = '#38bdf8') {
   statusMsg.textContent = msg;
   statusMsg.style.color = color;
 }
 
-// جلب العروض من Google Apps Script
 async function fetchOffers() {
   offersTableBody.innerHTML = `<tr><td colspan="5" class="text-center">جاري تحميل العروض...</td></tr>`;
   try {
     const res = await fetch(`${SCRIPT_URL}?action=getOffers`);
+    if (!res.ok) throw new Error('HTTP_ERROR');
     const json = await res.json();
     if (!json.success) throw new Error(json.message || 'فشل جلب البيانات');
 
@@ -81,11 +80,10 @@ async function fetchOffers() {
     }
     renderTable();
   } catch (err) {
-    offersTableBody.innerHTML = `<tr><td colspan="5" class="text-center" style="color:#ef4444;">حدث خطأ أثناء تحميل العروض: ${err.message}</td></tr>`;
+    offersTableBody.innerHTML = `<tr><td colspan="5" class="text-center" style="color:#fca5a5;">حدث خطأ أثناء تحميل العروض: ${err.message}</td></tr>`;
   }
 }
 
-// رسم جدول العروض السابقة
 function renderTable() {
   if (offersList.length === 0) {
     offersTableBody.innerHTML = `<tr><td colspan="5" class="text-center">لا توجد عروض مسجلة بعد.</td></tr>`;
@@ -94,23 +92,24 @@ function renderTable() {
 
   offersTableBody.innerHTML = offersList.map((offer) => {
     const imgs = [offer.img1_url, offer.img2_url, offer.img3_url].filter(Boolean);
+    const id = String(offer.offer_id);
     return `
       <tr>
-        <td><strong>${offer.offer_id}</strong></td>
+        <td><strong>${id}</strong></td>
         <td>${offer.name}</td>
         <td>
           <strong>${offer.price_inside} ج.م</strong>
           <span class="price-old">${offer.price_outside} ج.م</span>
         </td>
         <td>
-          <button type="button" class="btn btn-sm btn-images" onclick="openImagesModal('${offer.offer_id}')">
+          <button type="button" class="btn btn-sm btn-images" onclick="openImagesModal('${id}')">
             ${imgs.length} صور
           </button>
         </td>
         <td>
           <div class="actions-cell">
-            <button type="button" class="btn btn-sm btn-edit" onclick="startEdit('${offer.offer_id}')">تعديل</button>
-            <button type="button" class="btn btn-sm btn-delete" onclick="deleteOffer('${offer.offer_id}')">حذف</button>
+            <button type="button" class="btn btn-sm btn-edit" onclick="startEdit('${id}')">تعديل</button>
+            <button type="button" class="btn btn-sm btn-delete" onclick="deleteOffer('${id}')">حذف</button>
           </div>
         </td>
       </tr>
@@ -118,7 +117,6 @@ function renderTable() {
   }).join('');
 }
 
-// إرسال الفورم (إضافة أو حفظ تعديلات)
 offerForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   submitBtn.disabled = true;
@@ -126,6 +124,7 @@ offerForm.addEventListener('submit', async (e) => {
 
   const payload = {
     action: isEditMode ? 'update' : 'add',
+    token: typeof window.getAuthToken === 'function' ? window.getAuthToken() : '',
     offer_id: offerIdInput.value.trim(),
     name: offerNameInput.value.trim(),
     components: offerComponentsInput.value.trim(),
@@ -139,12 +138,14 @@ offerForm.addEventListener('submit', async (e) => {
   try {
     const res = await fetch(SCRIPT_URL, {
       method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     });
+    if (!res.ok) throw new Error('HTTP_ERROR');
     const json = await res.json();
     if (!json.success) throw new Error(json.message || 'فشلت العملية');
 
-    setStatus(json.message, '#10b981');
+    setStatus(json.message, '#22c55e');
     resetForm();
     await fetchOffers();
   } catch (err) {
@@ -154,9 +155,8 @@ offerForm.addEventListener('submit', async (e) => {
   }
 });
 
-// بدء تعديل عرض
-function startEdit(offerId) {
-  const offer = offersList.find(o => o.offer_id === offerId);
+window.startEdit = function (offerId) {
+  const offer = offersList.find(o => String(o.offer_id) === String(offerId));
   if (!offer) return;
 
   isEditMode = true;
@@ -177,7 +177,7 @@ function startEdit(offerId) {
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
   setStatus('يمكنك تعديل البيانات والضغط على حفظ التعديلات (اترك الصورة فارغة للاحتفاظ بالقديمة).', '#f59e0b');
-}
+};
 
 function setPreviewFromUrl(previewId, url) {
   const el = document.getElementById(previewId);
@@ -188,7 +188,6 @@ function setPreviewFromUrl(previewId, url) {
   }
 }
 
-// إعادة ضبط الفورم لوضع إضافة عرض جديد
 function resetForm() {
   isEditMode = false;
   offerForm.reset();
@@ -211,30 +210,34 @@ cancelEditBtn.addEventListener('click', () => {
 
 refreshBtn.addEventListener('click', fetchOffers);
 
-// حذف عرض
-async function deleteOffer(offerId) {
+window.deleteOffer = async function (offerId) {
   if (!confirm(`هل أنت متأكد من حذف العرض ${offerId} نهائياً؟`)) return;
 
   setStatus(`جاري حذف العرض ${offerId}...`, '#f59e0b');
   try {
     const res = await fetch(SCRIPT_URL, {
       method: 'POST',
-      body: JSON.stringify({ action: 'delete', offer_id: offerId })
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'delete',
+        offer_id: offerId,
+        token: typeof window.getAuthToken === 'function' ? window.getAuthToken() : ''
+      })
     });
+    if (!res.ok) throw new Error('HTTP_ERROR');
     const json = await res.json();
     if (!json.success) throw new Error(json.message || 'فشل الحذف');
 
-    setStatus(json.message, '#10b981');
-    if (isEditMode && offerIdInput.value === offerId) resetForm();
+    setStatus(json.message, '#22c55e');
+    if (isEditMode && String(offerIdInput.value) === String(offerId)) resetForm();
     await fetchOffers();
   } catch (err) {
     setStatus(`خطأ في الحذف: ${err.message}`, '#ef4444');
   }
-}
+};
 
-// فتح نافذة عرض الصور
-function openImagesModal(offerId) {
-  const offer = offersList.find(o => o.offer_id === offerId);
+window.openImagesModal = function (offerId) {
+  const offer = offersList.find(o => String(o.offer_id) === String(offerId));
   if (!offer) return;
 
   modalTitle.textContent = `صور العرض: ${offer.name} (${offer.offer_id})`;
@@ -249,7 +252,7 @@ function openImagesModal(offerId) {
   } else {
     modalImagesGrid.innerHTML = items.map(item => `
       <div class="modal-img-card">
-        <a href="${item.url}" target="_blank" rel="noopener">
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer">
           <img src="${item.url}" alt="${item.label}" />
         </a>
         <span>${item.label}</span>
@@ -257,7 +260,7 @@ function openImagesModal(offerId) {
     `).join('');
   }
   imagesModal.classList.remove('hidden');
-}
+};
 
 function closeModal() {
   imagesModal.classList.add('hidden');

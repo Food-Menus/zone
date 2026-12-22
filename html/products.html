@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>إدارة المنتجات</title>
+  <script src="../js/guard.js" data-role="any"></script>
   <link rel="stylesheet" href="../css/products.css">
 </head>
 <body>
@@ -13,12 +14,16 @@
         <h1>إدارة المنتجات</h1>
         <span class="subtitle">ربط مباشر مع Google Sheets وDrive</span>
       </div>
-      <a href="../index.html" class="back-link">العودة للرئيسية</a>
+      <nav class="header-actions">
+        <a href="dashboard.html" class="back-link">الداشبورد</a>
+        <a href="orders-manager.html" class="back-link">الطلبات</a>
+        <a href="offer.html" class="back-link">العروض</a>
+        <a href="menu.html" class="back-link">المنيو</a>
+      </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- الجزء الأول: إضافة / تعديل منتج -->
     <section class="card" id="form-section">
       <div class="card-header">
         <h2 id="form-title">إضافة منتج جديد</h2>
@@ -93,7 +98,6 @@
       <div id="status-msg" class="status" role="status" aria-live="polite"></div>
     </section>
 
-    <!-- الجزء الثاني: جدول المنتجات والبحث -->
     <section class="card" id="table-section">
       <div class="table-header">
         <div>
@@ -126,7 +130,6 @@
     </section>
   </main>
 
-  <!-- نافذة منبثقة لعرض الصور الثلاثة للمنتج -->
   <div id="images-modal" class="modal" hidden aria-hidden="true">
     <div class="modal-backdrop" id="modal-backdrop"></div>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">

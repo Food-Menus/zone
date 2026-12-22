@@ -27,15 +27,14 @@ function saveCart(cart) {
 
 function updateCartBadge() {
   const cart = getCart();
-  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  const totalQty = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
   const badge = document.getElementById('cart-count');
   if (badge) badge.textContent = totalQty;
 }
 
-// تشتغل للمنتجات والعروض بنفس الأسلوب بالظبط
 function addToCart(item) {
   const cart = getCart();
-  const existing = cart.find(c => String(c.id) === String(item.id));
+  const existing = cart.find(c => String(c.id) === String(item.id) && (c.type || 'product') === (item.type || 'product'));
 
   if (existing) {
     existing.qty += 1;
@@ -43,9 +42,9 @@ function addToCart(item) {
     cart.push({
       id: item.id,
       name: item.name,
-      price: Number(item.price),
+      price: Number(item.price) || 0,
       mainImage: item.mainImage || '',
-      type: item.type || 'product', // 'product' أو 'offer'
+      type: item.type || 'product',
       qty: 1
     });
   }
@@ -80,7 +79,7 @@ function normalizeImageUrl(url = '') {
 }
 
 function escapeAttr(str = '') {
-  return String(str)
+  return String(str ?? '')
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
@@ -108,10 +107,10 @@ window.handleImageError = function (imgEl, originalUrl = '') {
   imgEl.style.opacity = '0.45';
 };
 
-// ===== جلب البيانات من Google Sheets =====
+// ===== جلب البيانات =====
 function parseGvizJson(text) {
   const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?/);
-  if (!match) throw new Error('تنسيق رد Google Sheets غير متوقع');
+  if (!match) throw new Error('تنسيق البيانات غير متوقع');
 
   const json = JSON.parse(match[1]);
   const cols = json.table.cols.map(c => (c.label || '').trim());
@@ -132,7 +131,7 @@ async function fetchSheetData(sheetId, sheetName = '') {
   const sheetParam = sheetName ? `&sheet=${encodeURIComponent(sheetName)}` : '';
   const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json${sheetParam}`;
   const res = await fetch(url);
-  if (!res.ok) throw new Error('تعذر الوصول للشيت');
+  if (!res.ok) throw new Error('تعذر جلب البيانات');
   const text = await res.text();
   return parseGvizJson(text);
 }
@@ -144,7 +143,6 @@ async function initMenu() {
       fetchSheetData(APP_CONFIG.OFFERS_SHEET_ID, APP_CONFIG.OFFERS_SHEET_NAME)
     ]);
 
-    // توحيد بيانات المنتجات
     allProducts = productsRaw
       .filter(p => p.id !== '' || p.name !== '')
       .map(p => ({
@@ -152,21 +150,20 @@ async function initMenu() {
         id: p.id,
         name: String(p.name || '').trim(),
         price: Number(p.price) || 0,
-        description: p.description || '',
-        ingredients: p.ingredients || '',
+        description: String(p.description || ''),
+        ingredients: String(p.ingredients || ''),
         images: [p.mainImage, p.subImage1, p.subImage2].filter(Boolean),
         mainImage: p.mainImage || ''
       }));
 
-    // توحيد بيانات العروض (السعر بعد العرض هو price_inside، وقبل العرض هو price_outside)
     allOffers = offersRaw
       .filter(o => o.offer_id !== '' || o.name !== '')
       .map(o => ({
         type: 'offer',
         id: o.offer_id,
         name: String(o.name || '').trim(),
-        components: o.components || '',
-        price: Number(o.price_inside) || 0, // السعر الفعلي عند الإضافة للسلة
+        components: String(o.components || ''),
+        price: Number(o.price_inside) || 0,
         priceInside: Number(o.price_inside) || 0,
         priceOutside: Number(o.price_outside) || 0,
         images: [o.img1_url, o.img2_url, o.img3_url].filter(Boolean),
@@ -176,22 +173,23 @@ async function initMenu() {
     renderOffersSlider();
     renderCatalog();
   } catch (err) {
-    console.error('Error loading sheets:', err);
+    console.error('Error loading menu:', err);
     document.getElementById('products-grid').innerHTML = `
       <p class="loading-text">
-        تعذر تحميل البيانات من Google Sheets. تأكد إن الشيتين متشاركين بصلاحية
-        <strong>Anyone with the link (Viewer)</strong>.
+        تعذر تحميل قائمة الطعام حالياً، يرجى المحاولة مرة أخرى بعد قليل.
       </p>
     `;
-    document.getElementById('offers-track').innerHTML = '';
+    const offersTrack = document.getElementById('offers-track');
+    if (offersTrack) offersTrack.innerHTML = '';
   }
 }
 
-// ===== 1. سلايدر العروض (Offers Slider + Auto-Swipe) =====
+// ===== 1. سلايدر العروض =====
 function renderOffersSlider() {
   const section = document.getElementById('offers-section');
   const track = document.getElementById('offers-track');
   const dotsContainer = document.getElementById('offers-dots');
+  if (!section || !track || !dotsContainer) return;
 
   if (!allOffers.length) {
     section.style.display = 'none';
@@ -219,9 +217,9 @@ function renderOffersSlider() {
           />
         </div>
         <div class="offer-slide-body">
-          <span class="type-badge badge-offer">🔥 عرض خاص</span>
-          <h3 class="offer-slide-title">${offer.name}</h3>
-          <p class="offer-slide-components"><strong>مكونات العرض:</strong> ${offer.components}</p>
+          <span class="type-badge badge-offer">عرض خاص</span>
+          <h3 class="offer-slide-title">${escapeAttr(offer.name)}</h3>
+          <p class="offer-slide-components"><strong>مكونات العرض:</strong> ${escapeAttr(offer.components)}</p>
           <div class="offer-prices-box">
             <div>
               <div class="offer-price-label">سعر العرض</div>
@@ -242,12 +240,10 @@ function renderOffersSlider() {
     `;
   }).join('');
 
-  // نقاط التحكم
   dotsContainer.innerHTML = allOffers.map((_, idx) => `
     <button class="slider-dot ${idx === 0 ? 'active' : ''}" data-slide="${idx}" aria-label="عرض ${idx + 1}"></button>
   `).join('');
 
-  // أحداث إضافة العرض للسلة من السلايدر
   track.querySelectorAll('.offer-add-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const offer = allOffers[Number(btn.dataset.offerIndex)];
@@ -257,7 +253,6 @@ function renderOffersSlider() {
     });
   });
 
-  // أحداث النقط
   dotsContainer.querySelectorAll('.slider-dot').forEach(dot => {
     dot.addEventListener('click', () => {
       goToSlide(Number(dot.dataset.slide));
@@ -273,8 +268,7 @@ function goToSlide(index) {
   if (!allOffers.length) return;
   currentSlide = (index + allOffers.length) % allOffers.length;
   const track = document.getElementById('offers-track');
-  // بما إن الاتجاه RTL، التحريك لليمين بيكون بالموجب
-  track.style.transform = `translateX(${currentSlide * 100}%)`;
+  if (track) track.style.transform = `translateX(${currentSlide * 100}%)`;
 
   document.querySelectorAll('.slider-dot').forEach((d, i) => {
     d.classList.toggle('active', i === currentSlide);
@@ -301,6 +295,7 @@ function setupSliderControls() {
   const prevBtn = document.getElementById('offers-prev');
   const nextBtn = document.getElementById('offers-next');
   const wrapper = document.getElementById('offers-slider-wrapper');
+  if (!prevBtn || !nextBtn || !wrapper) return;
 
   prevBtn.onclick = () => {
     goToSlide(currentSlide - 1);
@@ -311,7 +306,6 @@ function setupSliderControls() {
     restartAutoSlide();
   };
 
-  // دعم السحب باليد (Swipe) على الموبايل
   wrapper.addEventListener('touchstart', e => {
     touchStartX = e.changedTouches[0].screenX;
     stopAutoSlide();
@@ -328,12 +322,13 @@ function setupSliderControls() {
   }, { passive: true });
 }
 
-// ===== 2. البحث الفوري (عروض + منتجات) =====
+// ===== 2. البحث الفوري =====
 function setupSearch() {
   const input = document.getElementById('search-input');
   const clearBtn = document.getElementById('clear-search');
   const container = document.getElementById('search-results-container');
   const grid = document.getElementById('search-results-grid');
+  if (!input || !clearBtn || !container || !grid) return;
 
   function runSearch() {
     const query = input.value.trim().toLowerCase();
@@ -346,13 +341,13 @@ function setupSearch() {
     }
 
     const matchedOffers = allOffers.filter(o =>
-      o.name.toLowerCase().includes(query) ||
-      o.components.toLowerCase().includes(query)
+      (o.name || '').toLowerCase().includes(query) ||
+      (o.components || '').toLowerCase().includes(query)
     );
     const matchedProducts = allProducts.filter(p =>
-      p.name.toLowerCase().includes(query) ||
-      p.description.toLowerCase().includes(query) ||
-      p.ingredients.toLowerCase().includes(query)
+      (p.name || '').toLowerCase().includes(query) ||
+      (p.description || '').toLowerCase().includes(query) ||
+      (p.ingredients || '').toLowerCase().includes(query)
     );
 
     const combined = [...matchedOffers, ...matchedProducts];
@@ -378,9 +373,9 @@ function setupSearch() {
           />
           <div class="search-item-info">
             <span class="type-badge ${isOffer ? 'badge-offer' : 'badge-product'}">
-              ${isOffer ? '🔥 عرض' : '🍔 منتج'}
+              ${isOffer ? 'عرض' : 'منتج'}
             </span>
-            <div class="search-item-title">${item.name}</div>
+            <div class="search-item-title">${escapeAttr(item.name)}</div>
             <div class="search-item-price">
               ${item.price} ج.م
               ${isOffer && item.priceOutside > item.priceInside
@@ -411,7 +406,7 @@ function setupSearch() {
   });
 }
 
-// ===== 3. التصفية (الكل / منتجات فقط / عروض فقط) =====
+// ===== 3. التصفية =====
 function setupFilters() {
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -424,11 +419,12 @@ function setupFilters() {
   });
 }
 
-// ===== 4. عرض المنتجات/العروض مع الترقيم (10 في كل صفحة) =====
+// ===== 4. عرض المنتجات/العروض مع الترقيم =====
 function renderCatalog() {
   const grid = document.getElementById('products-grid');
   const titleEl = document.getElementById('catalog-title');
   const paginationEl = document.getElementById('pagination-container');
+  if (!grid || !titleEl || !paginationEl) return;
 
   let itemsToShow = [];
   if (currentFilter === 'products') {
@@ -492,11 +488,11 @@ function renderCatalog() {
         <div class="product-body">
           <div>
             <span class="type-badge ${isOffer ? 'badge-offer' : 'badge-product'}">
-              ${isOffer ? '🔥 عرض' : '🍔 منتج'}
+              ${isOffer ? 'عرض' : 'منتج'}
             </span>
           </div>
           <div class="product-title-row">
-            <h2>${item.name}</h2>
+            <h2>${escapeAttr(item.name)}</h2>
             <span class="product-price">
               ${item.price} ج.م
               ${isOffer && item.priceOutside > item.priceInside
@@ -505,10 +501,10 @@ function renderCatalog() {
             </span>
           </div>
           ${isOffer
-            ? `<p class="product-ingredients"><strong>المكونات:</strong> ${item.components || ''}</p>`
+            ? `<p class="product-ingredients"><strong>المكونات:</strong> ${escapeAttr(item.components)}</p>`
             : `
-              <p class="product-desc">${item.description || ''}</p>
-              <p class="product-ingredients"><strong>المكونات:</strong> ${item.ingredients || ''}</p>
+              <p class="product-desc">${escapeAttr(item.description)}</p>
+              <p class="product-ingredients"><strong>المكونات:</strong> ${escapeAttr(item.ingredients)}</p>
             `
           }
           <div class="card-actions">
@@ -564,7 +560,11 @@ window.switchImage = function (cardIdx, rawSrc, el) {
   el.classList.add('active');
 };
 
-// ===== التشغيل عند فتح الصفحة =====
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopAutoSlide();
+  else startAutoSlide();
+});
+
 updateCartBadge();
 setupSearch();
 setupFilters();

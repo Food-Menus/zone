@@ -10,12 +10,16 @@
   <header class="site-header">
     <div class="container header-content">
       <h1>قائمة الطعام والعروض</h1>
-      <a href="orders-manager.html" class="manager-link">إدارة الطلبات</a>
+      <nav class="header-actions">
+        <a href="follw-order.html" class="manager-link">تتبع طلبك</a>
+        <a href="order.html" class="manager-link">السلة</a>
+        <a href="login.html" class="manager-link">دخول الإدارة</a>
+      </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- 1. قسم البحث (أول جزء) -->
+    <!-- 1. قسم البحث -->
     <section class="search-section">
       <div class="search-box">
         <input
@@ -26,14 +30,13 @@
         />
         <button id="clear-search" class="clear-search-btn" title="مسح البحث" style="display: none;">✕</button>
       </div>
-      <!-- نتائج البحث تظهر هنا مباشرة لما تكتب -->
       <div id="search-results-container" class="search-results-container" style="display: none;">
         <h3 class="section-subtitle">نتائج البحث</h3>
         <div id="search-results-grid" class="search-results-grid"></div>
       </div>
     </section>
 
-    <!-- 2. قسم العروض (سلايدر كبير بيقلب لوحده) -->
+    <!-- 2. قسم العروض -->
     <section id="offers-section" class="offers-section">
       <div class="section-header-row">
         <h2 class="section-title">🔥 العروض المميزة</h2>
@@ -48,7 +51,7 @@
       <div class="slider-dots" id="offers-dots"></div>
     </section>
 
-    <!-- 3. قسم التصفية (الكل / منتجات / عروض) -->
+    <!-- 3. قسم التصفية -->
     <section class="filter-section">
       <span class="filter-label">تصفية:</span>
       <div class="filter-buttons">
@@ -58,18 +61,16 @@
       </div>
     </section>
 
-    <!-- 4. قسم المنتجات (أو العروض عند الفلترة) + الترقيم -->
+    <!-- 4. قسم المنتجات -->
     <section id="catalog-section" class="catalog-section">
       <h2 class="section-title" id="catalog-title">المنتجات</h2>
       <div id="products-grid" class="products-grid">
         <p class="loading-text">جاري تحميل المنتجات...</p>
       </div>
-      <!-- مربعات الصفحات 1 2 3 4 -->
       <div id="pagination-container" class="pagination-container"></div>
     </section>
   </main>
 
-  <!-- أيقونة السلة الطايرة -->
   <a href="order.html" class="floating-cart" id="floating-cart" title="إتمام الطلب">
     <span class="cart-icon">🛒</span>
     <span class="cart-count" id="cart-count">0</span>

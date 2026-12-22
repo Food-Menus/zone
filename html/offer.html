@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>إدارة العروض | Offers</title>
+  <script src="../js/guard.js" data-role="any"></script>
   <link rel="stylesheet" href="../css/offer.css" />
 </head>
 <body>
@@ -11,9 +12,14 @@
     <header class="page-header">
       <h1>إدارة العروض</h1>
       <p>إضافة، تعديل، وحذف العروض مع حفظ الصور على Google Drive والبيانات على Google Sheets</p>
+      <nav class="header-actions" style="margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="dashboard.html" class="btn btn-secondary">الداشبورد</a>
+        <a href="orders-manager.html" class="btn btn-secondary">الطلبات</a>
+        <a href="products.html" class="btn btn-secondary">المنتجات</a>
+        <a href="menu.html" class="btn btn-secondary">المنيو</a>
+      </nav>
     </header>
 
-    <!-- فورم إضافة / تعديل عرض -->
     <section class="card">
       <div class="card-header">
         <h2 id="formTitle">إضافة عرض جديد</h2>
@@ -48,7 +54,6 @@
           <textarea id="offerComponents" rows="3" placeholder="اكتب مكونات العرض بالتفصيل..." required></textarea>
         </div>
 
-        <!-- رفع الـ 3 صور -->
         <div class="images-grid">
           <div class="image-upload-box">
             <label for="img1">الصورة الأساسية</label>
@@ -82,7 +87,6 @@
       </form>
     </section>
 
-    <!-- جدول العروض السابقة -->
     <section class="card">
       <div class="card-header">
         <h2>العروض السابقة</h2>
@@ -110,7 +114,6 @@
     </section>
   </div>
 
-  <!-- نافذة عرض الصور (Modal) -->
   <div id="imagesModal" class="modal hidden">
     <div class="modal-backdrop" id="closeModalBackdrop"></div>
     <div class="modal-content">

@@ -1,10 +1,10 @@
-// ضع هنا رابط الـ Web App الخاص بـ Google Apps Script
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwiGVBrYhh6ufl_khDaKFP7RFosbmqCHtkrcMnByx0Qrgfl9GS-VQLjTkqKwD7-Sw/exec';
+const SCRIPT_URL =
+  (window.APP_CONFIG && window.APP_CONFIG.PRODUCTS_API_URL) ||
+  'https://script.google.com/macros/s/AKfycbwiGVBrYhh6ufl_khDaKFP7RFosbmqCHtkrcMnByx0Qrgfl9GS-VQLjTkqKwD7-Sw/exec';
 
 let productsList = [];
 let editingProduct = null;
 
-// عناصر النموذج
 const form = document.getElementById('product-form');
 const formTitle = document.getElementById('form-title');
 const modeBadge = document.getElementById('mode-badge');
@@ -19,9 +19,9 @@ const sub1ImgInput = document.getElementById('sub-image-1');
 const sub2ImgInput = document.getElementById('sub-image-2');
 
 const previewSpecs = [
-  { input: mainImgInput, img: document.getElementById('preview-main'), empty: document.getElementById('empty-main') },
-  { input: sub1ImgInput, img: document.getElementById('preview-sub1'), empty: document.getElementById('empty-sub1') },
-  { input: sub2ImgInput, img: document.getElementById('preview-sub2'), empty: document.getElementById('empty-sub2') }
+  { input: mainImgInput, img: document.getElementById('preview-main'), empty: document.getElementById('empty-main'), blobUrl: null },
+  { input: sub1ImgInput, img: document.getElementById('preview-sub1'), empty: document.getElementById('empty-sub1'), blobUrl: null },
+  { input: sub2ImgInput, img: document.getElementById('preview-sub2'), empty: document.getElementById('empty-sub2'), blobUrl: null }
 ];
 
 const submitBtn = document.getElementById('submit-btn');
@@ -30,11 +30,9 @@ const statusMsg = document.getElementById('status-msg');
 const tbody = document.getElementById('products-tbody');
 const resultsCount = document.getElementById('results-count');
 
-// عناصر البحث
 const searchInput = document.getElementById('search-input');
 const clearSearchBtn = document.getElementById('clear-search-btn');
 
-// عناصر المودال
 const modal = document.getElementById('images-modal');
 const modalTitle = document.getElementById('modal-title');
 const modalImagesGrid = document.getElementById('modal-images-grid');
@@ -50,7 +48,13 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-// استخراج ID ملف Google Drive من أي صيغة رابط
+function revokeSpecBlob(spec) {
+  if (spec.blobUrl) {
+    URL.revokeObjectURL(spec.blobUrl);
+    spec.blobUrl = null;
+  }
+}
+
 function extractDriveId(url) {
   if (!url) return '';
   const str = String(url).trim();
@@ -75,7 +79,6 @@ function getImageCandidates(url) {
   ];
 }
 
-// تحميل صورة مع إدارة دقيقة لحالات: تحميل / نجاح / فشل
 function loadImageWithFallback(imgEl, url, { onLoading, onLoaded, onError } = {}) {
   const candidates = getImageCandidates(url);
 
@@ -148,6 +151,10 @@ function setPreviewState(spec, urlOrObjectUrl) {
   spec.img.onload = null;
   spec.img.onerror = null;
 
+  if (!urlOrObjectUrl || !urlOrObjectUrl.startsWith('blob:')) {
+    revokeSpecBlob(spec);
+  }
+
   if (!urlOrObjectUrl) {
     spec.img.removeAttribute('src');
     spec.img.hidden = true;
@@ -183,7 +190,7 @@ function setPreviewState(spec, urlOrObjectUrl) {
     },
     onError: () => {
       spec.empty.hidden = false;
-      spec.empty.textContent = 'تعذر عرض الصورة (تحقق من صلاحية الملف)';
+      spec.empty.textContent = 'تعذر عرض الصورة';
     }
   });
 }
@@ -191,10 +198,17 @@ function setPreviewState(spec, urlOrObjectUrl) {
 previewSpecs.forEach(spec => {
   spec.input.addEventListener('change', () => {
     const file = spec.input.files[0];
+    revokeSpecBlob(spec);
     if (file) {
-      setPreviewState(spec, URL.createObjectURL(file));
+      spec.blobUrl = URL.createObjectURL(file);
+      setPreviewState(spec, spec.blobUrl);
     } else if (editingProduct) {
-      const key = spec.input.id === 'main-image' ? 'mainImage' : spec.input.id === 'sub-image-1' ? 'subImage1' : 'subImage2';
+      const key =
+        spec.input.id === 'main-image'
+          ? 'mainImage'
+          : spec.input.id === 'sub-image-1'
+            ? 'subImage1'
+            : 'subImage2';
       setPreviewState(spec, editingProduct[key] || '');
     } else {
       setPreviewState(spec, '');
@@ -211,6 +225,7 @@ async function fetchProducts() {
   tbody.innerHTML = '<tr><td colspan="5">جاري التحميل...</td></tr>';
   try {
     const res = await fetch(`${SCRIPT_URL}?action=getAll`);
+    if (!res.ok) throw new Error('HTTP_ERROR');
     const json = await res.json();
     if (json.success) {
       productsList = Array.isArray(json.data) ? json.data : [];
@@ -280,7 +295,6 @@ function renderTable() {
   }).join('');
 }
 
-// فتح النافذة المنبثقة للصور الثلاثة
 window.openImagesModal = function (id) {
   const product = productsList.find(p => String(p.id) === String(id));
   if (!product) return;
@@ -363,7 +377,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !modal.hidden) closeModal();
 });
 
-// بدء التعديل
 window.startEdit = function (id) {
   const product = productsList.find(p => String(p.id) === String(id));
   if (!product) return;
@@ -416,8 +429,13 @@ window.deleteProduct = async function (id) {
     const res = await fetch(SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'delete', id })
+      body: JSON.stringify({
+        action: 'delete',
+        id,
+        token: typeof window.getAuthToken === 'function' ? window.getAuthToken() : ''
+      })
     });
+    if (!res.ok) throw new Error('HTTP_ERROR');
     const json = await res.json();
     if (json.success) {
       setStatus('تم الحذف بنجاح', 'ok');
@@ -446,6 +464,7 @@ form.addEventListener('submit', async (e) => {
 
     const payload = {
       action: editingProduct ? 'update' : 'add',
+      token: typeof window.getAuthToken === 'function' ? window.getAuthToken() : '',
       id: idInput.value,
       name: nameInput.value.trim(),
       price: Number(priceInput.value),
@@ -465,6 +484,7 @@ form.addEventListener('submit', async (e) => {
       body: JSON.stringify(payload)
     });
 
+    if (!res.ok) throw new Error('HTTP_ERROR');
     const json = await res.json();
     if (json.success) {
       setStatus(json.message, 'ok');
@@ -474,14 +494,13 @@ form.addEventListener('submit', async (e) => {
       setStatus(json.message || 'حصل خطأ', 'err');
     }
   } catch (err) {
-    setStatus('فشل الاتصال بالسيرفر', 'err');
+    setStatus('فشل الاتصال بالخادم', 'err');
     console.error(err);
   } finally {
     submitBtn.disabled = false;
   }
 });
 
-// بحث لحظي مع أول حرف
 searchInput.addEventListener('input', renderTable);
 
 clearSearchBtn.addEventListener('click', () => {

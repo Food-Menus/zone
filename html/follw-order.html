@@ -7,16 +7,18 @@
   <link rel="stylesheet" href="../css/follw-order.css">
 </head>
 <body>
-
   <div class="bg-glow"></div>
 
   <main class="container">
     <header class="header">
       <h1>تابع الأوردر</h1>
       <p>أدخل رقم هاتفك لمعرفة حالة طلباتك لحظة بلحظة</p>
+      <nav class="header-actions" style="margin-top: 1rem; display: flex; justify-content: center; gap: 1rem;">
+        <a href="menu.html" class="btn-secondary">المنيو</a>
+        <a href="order.html" class="btn-secondary">سلة الطلبات</a>
+      </nav>
     </header>
 
-    <!-- نموذج إدخال رقم الهاتف -->
     <section class="search-card glass">
       <form id="trackForm" class="track-form">
         <div class="input-group">
@@ -37,13 +39,10 @@
       </div>
     </section>
 
-    <!-- رسائل الحالة (تحميل / خطأ / لا يوجد طلبات) -->
     <div id="messageBox" class="message-box hidden"></div>
 
-    <!-- عرض الطلبات -->
     <section id="ordersContainer" class="orders-container"></section>
 
-    <!-- تنبيه الإلغاء والتواصل -->
     <section class="support-card glass">
       <h3>هل تريد إلغاء الأوردر أو يوجد مشكلة؟</h3>
       <p class="policy-note">

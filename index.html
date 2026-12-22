@@ -1,22 +1,237 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>لوحة التحكم</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZONE | البوابة الرئيسية</title>
+  <link rel="stylesheet" href="css/zone-theme.css" />
   <style>
-    body { font-family: Arial, sans-serif; padding: 20px; }
-    nav { display: flex; flex-wrap: wrap; gap: 10px; }
-    a { padding: 10px 16px; background: #eee; color: #000; text-decoration: none; border-radius: 4px; }
+    .home-wrap {
+      width: min(1080px, 94%);
+      margin: 0 auto;
+      padding: clamp(18px, 4vw, 38px) 0 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .home-hero {
+      background: var(--zone-surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--zone-border);
+      border-radius: var(--zone-radius);
+      padding: clamp(18px, 4vw, 30px);
+      box-shadow: var(--zone-shadow), var(--zone-glow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .home-hero h1 {
+      font-size: clamp(1.45rem, 4vw, 2.1rem);
+      color: var(--zone-text);
+      margin-top: 6px;
+    }
+
+    .home-hero p {
+      color: var(--zone-muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--zone-radius-sm);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid var(--zone-border);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--zone-text);
+      cursor: pointer;
+    }
+
+    .home-btn.primary {
+      background: linear-gradient(135deg, var(--zone-accent-dark), var(--zone-accent));
+      border-color: transparent;
+      color: #04111d;
+    }
+
+    .home-btn.danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .section-label {
+      font-size: 1.05rem;
+      color: var(--zone-accent);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .portal-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px;
+      border-radius: var(--zone-radius);
+      background: var(--zone-surface);
+      border: 1px solid var(--zone-border);
+      text-decoration: none;
+      color: var(--zone-text);
+      box-shadow: var(--zone-shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+      min-height: 118px;
+    }
+
+    .portal-card:hover:not(.is-disabled) {
+      transform: translateY(-3px);
+      border-color: var(--zone-border-glow);
+    }
+
+    .portal-card strong {
+      font-size: 1.05rem;
+      color: var(--zone-accent);
+    }
+
+    .portal-card span {
+      font-size: 0.88rem;
+      color: var(--zone-muted);
+    }
+
+    .portal-card.is-disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      border-style: dashed;
+    }
+
+    .session-pill {
+      font-size: 0.85rem;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: none;
+    }
   </style>
 </head>
 <body>
-  <h1>القائمة الرئيسية</h1>
-  <nav>
-    <a href="html/products.html">إدارة المنتجات</a>
-    <a href="html/orders.html">الطلبات (مؤقت)</a>
-    <a href="html/categories.html">الأقسام (مؤقت)</a>
-    <a href="html/settings.html">الإعدادات (مؤقت)</a>
-  </nav>
+  <main class="home-wrap">
+    <section class="home-hero">
+      <div>
+        <div class="zone-brand">بوابة المتجر والإدارة</div>
+        <h1>أهلاً بك في ZONE</h1>
+        <p id="heroSubtitle">اختر واجهة العملاء للطلب والمتابعة أو ادخل إلى لوحة الإدارة.</p>
+      </div>
+
+      <div class="hero-actions">
+        <span id="sessionPill" class="session-pill"></span>
+        <a href="html/menu.html" class="home-btn primary">تصفح المنيو</a>
+        <a href="html/login.html" id="loginLink" class="home-btn">دخول الإدارة</a>
+        <button type="button" id="logoutHomeBtn" class="home-btn danger" style="display:none;">تسجيل الخروج</button>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-label">واجهة العملاء</h2>
+      <div class="portal-grid">
+        <a href="html/menu.html" class="portal-card">
+          <strong>المنيو والعروض</strong>
+          <span>استعراض الأصناف والعروض وإضافتها للسلة</span>
+        </a>
+        <a href="html/order.html" class="portal-card">
+          <strong>سلة وإتمام الطلب</strong>
+          <span>مراجعة الطلب والإرسال عبر الموقع أو واتساب</span>
+        </a>
+        <a href="html/follw-order.html" class="portal-card">
+          <strong>تتبع الأوردر</strong>
+          <span>متابعة حالة الطلب لحظة بلحظة برقم الهاتف</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-label">الإدارة والمتابعة</h2>
+      <div class="portal-grid">
+        <a href="html/dashboard.html" class="portal-card">
+          <strong>الداشبورد</strong>
+          <span>المركز الرئيسي لإدارة المتجر</span>
+        </a>
+        <a href="html/orders-manager.html" class="portal-card">
+          <strong>إدارة الطلبات</strong>
+          <span>تحديث مراحل التحضير والتوصيل</span>
+        </a>
+        <a href="html/products.html" class="portal-card">
+          <strong>إدارة المنتجات</strong>
+          <span>إضافة وتعديل وحذف الأصناف</span>
+        </a>
+        <a href="html/offer.html" class="portal-card">
+          <strong>إدارة العروض</strong>
+          <span>إنشاء وتعديل العروض والخصومات</span>
+        </a>
+        <a href="html/auth.html" class="portal-card">
+          <strong>صلاحيات الأدمن</strong>
+          <span>صفحة التحقق الخاصة بالأدمن</span>
+        </a>
+        <div class="portal-card is-disabled" aria-disabled="true">
+          <strong>الأقسام (قريباً)</strong>
+          <span>غير مفعّلة حالياً</span>
+        </div>
+        <div class="portal-card is-disabled" aria-disabled="true">
+          <strong>الإعدادات (قريباً)</strong>
+          <span>غير مفعّلة حالياً</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      const key = (window.APP_CONFIG && window.APP_CONFIG.SESSION_STORAGE_KEY) || 'auth_session';
+      let session = null;
+      try {
+        session = JSON.parse(sessionStorage.getItem(key) || 'null');
+      } catch {
+        session = null;
+      }
+
+      const pill = document.getElementById('sessionPill');
+      const loginLink = document.getElementById('loginLink');
+      const logoutBtn = document.getElementById('logoutHomeBtn');
+
+      if (session && session.token && session.username) {
+        pill.textContent = `مسجل: ${session.username} (${session.role || 'user'})`;
+        pill.style.display = 'inline-flex';
+        loginLink.style.display = 'none';
+        logoutBtn.style.display = 'inline-flex';
+      }
+
+      logoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem(key);
+        window.location.reload();
+      });
+    })();
+  </script>
 </body>
 </html>

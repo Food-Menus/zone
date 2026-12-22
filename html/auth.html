@@ -11,10 +11,13 @@
   <section class="admin-shell">
     <div class="admin-header">
       <div>
-        <h1>لوحة التحكم</h1>
+        <h1>لوحة تحكم الأدمن</h1>
         <p id="adminInfo" class="login-subtitle" style="text-align:right;margin:0.35rem 0 0;"></p>
       </div>
-      <button type="button" id="logoutBtn" class="btn-logout">تسجيل الخروج</button>
+      <div style="display:flex; gap:0.5rem;">
+        <a href="dashboard.html" class="btn-logout" style="text-decoration:none; display:inline-flex; align-items:center;">الداشبورد</a>
+        <button type="button" id="logoutBtn" class="btn-logout">تسجيل الخروج</button>
+      </div>
     </div>
     <p>أهلاً بك يا أدمن، الجلسة موثقة من Apps Script.</p>
   </section>
@@ -31,7 +34,7 @@
         window.logoutUser();
       } else {
         sessionStorage.removeItem("auth_session");
-        window.location.replace("../html/auth.html");
+        window.location.replace("login.html");
       }
     });
   </script>

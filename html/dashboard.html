@@ -64,7 +64,10 @@
         <h1>لوحة التحكم (Dashboard)</h1>
         <p id="userMeta" class="login-subtitle" style="text-align:right;margin:0.35rem 0 0;"></p>
       </div>
-      <button type="button" id="logoutBtn" class="btn-logout">تسجيل الخروج</button>
+      <div style="display:flex; gap:0.5rem;">
+        <a href="menu.html" class="btn-logout" style="text-decoration:none; display:inline-flex; align-items:center;">معاينة المنيو</a>
+        <button type="button" id="logoutBtn" class="btn-logout">تسجيل الخروج</button>
+      </div>
     </div>
 
     <div class="dash-grid">
@@ -73,19 +76,24 @@
         <p>إدارة ومتابعة الطلبات الحالية</p>
       </a>
 
+      <a href="products.html" class="dash-card">
+        <h3>إدارة المنتجات</h3>
+        <p>إضافة وتعديل وحذف أصناف المنيو</p>
+      </a>
+
+      <a href="offer.html" class="dash-card">
+        <h3>إدارة العروض</h3>
+        <p>إنشاء وتعديل العروض والخصومات</p>
+      </a>
+
+      <a href="auth.html" class="dash-card">
+        <h3>صلاحيات الأدمن</h3>
+        <p>صفحة التحقق الخاصة بالأدمن</p>
+      </a>
+
       <a href="reports.html" class="dash-card">
         <h3>التقارير</h3>
         <p>الانتقال لصفحة التقارير</p>
-      </a>
-
-      <a href="add-product.html" class="dash-card">
-        <h3>إضافة منتج</h3>
-        <p>إضافة صنف جديد للمنيو</p>
-      </a>
-
-      <a href="add-offer.html" class="dash-card">
-        <h3>إضافة عرض</h3>
-        <p>إنشاء عرض أو خصم جديد</p>
       </a>
     </div>
   </section>
@@ -102,7 +110,7 @@
         window.logoutUser();
       } else {
         sessionStorage.removeItem("auth_session");
-        window.location.replace("../html/auth.html");
+        window.location.replace("login.html");
       }
     });
   </script>

@@ -1,0 +1,115 @@
+:root {
+  --zone-bg: #070b14;
+  --zone-bg-elevated: #0f172a;
+  --zone-surface: rgba(15, 23, 42, 0.78);
+  --zone-surface-strong: rgba(20, 27, 45, 0.92);
+  --zone-border: rgba(56, 189, 248, 0.28);
+  --zone-border-glow: #38bdf8;
+  --zone-accent: #38bdf8;
+  --zone-accent-dark: #0284c7;
+  --zone-accent-warm: #f59e0b;
+  --zone-success: #22c55e;
+  --zone-danger: #ef4444;
+  --zone-text: #f8fafc;
+  --zone-muted: #94a3b8;
+  --zone-radius: 16px;
+  --zone-radius-sm: 10px;
+  --zone-shadow: 0 10px 32px rgba(0, 0, 0, 0.38);
+  --zone-glow: 0 0 24px rgba(56, 189, 248, 0.16);
+  --zone-font: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--zone-font);
+  background: radial-gradient(circle at top right, #132238 0%, var(--zone-bg) 62%);
+  color: var(--zone-text);
+  min-height: 100dvh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.zone-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--zone-accent);
+}
+
+.zone-brand::before {
+  content: "ZONE";
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--zone-border-glow);
+  background: rgba(56, 189, 248, 0.12);
+  color: #e0f2fe;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button,
+a.btn,
+a.back-link,
+a.manager-link,
+.btn-refresh,
+.btn-logout {
+  min-height: 42px;
+  touch-action: manipulation;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  min-height: 42px;
+}
+
+@media (max-width: 640px) {
+  .header-content,
+  .topbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .header-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .header-actions > * {
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  body {
+    font-size: 14px;
+  }
+
+  .header-actions {
+    grid-template-columns: 1fr;
+  }
+}
