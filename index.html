@@ -214,7 +214,6 @@
       <p class="splash-caption">مشويات على الفحم وبروست بمذاق ثابت</p>
       <div class="splash-actions">
         <button type="button" id="enterMenuBtn" class="btn btn-primary">دخول إلى المنيو</button>
-        <button type="button" id="soundToggleBtn" class="btn btn-secondary" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">تشغيل الصوت</button>
       </div>
     </div>
   </div>
@@ -276,40 +275,70 @@
     (function () {
       const splash = document.getElementById('welcomeSplash');
       const enterBtn = document.getElementById('enterMenuBtn');
-      const soundBtn = document.getElementById('soundToggleBtn');
       const replayBtn = document.getElementById('replaySplashBtn');
       const copyBtn = document.getElementById('copyNumberBtn');
       const copyNote = document.getElementById('copyNote');
       const phoneText = document.getElementById('whatsappNumberText').textContent.trim();
 
-      let soundEnabled = false;
+      let audioCtx = null;
+      let soundPlayed = false;
       let autoHideTimer = null;
 
-      function playWelcomeChime() {
+      function getAudioContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        return audioCtx;
+      }
+
+      function playWelcomeChime(force) {
+        if (soundPlayed && !force) return;
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
-          const now = ctx.currentTime;
+          const ctx = getAudioContext();
+          if (!ctx) return;
 
-          const notes = [523.25, 659.25, 783.99];
-          notes.forEach((freq, i) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          const runNotes = () => {
+            const now = ctx.currentTime;
+            const notes = [523.25, 659.25, 783.99];
+            notes.forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + i * 0.09);
 
-            gain.gain.setValueAtTime(0.0001, now + i * 0.09);
-            gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.09 + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.35);
+              gain.gain.setValueAtTime(0.0001, now + i * 0.09);
+              gain.gain.exponentialRampToValueAtTime(0.06, now + i * 0.09 + 0.03);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.35);
 
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + i * 0.09);
-            osc.stop(now + i * 0.09 + 0.38);
-          });
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + i * 0.09);
+              osc.stop(now + i * 0.09 + 0.38);
+            });
+            soundPlayed = true;
+          };
+
+          if (ctx.state === 'suspended') {
+            ctx.resume().then(runNotes).catch(() => {});
+          } else {
+            runNotes();
+          }
         } catch (_) {}
       }
+
+      function unlockAndPlayOnce() {
+        playWelcomeChime(false);
+        ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+          window.removeEventListener(evt, unlockAndPlayOnce, true);
+        });
+      }
+
+      ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+        window.addEventListener(evt, unlockAndPlayOnce, { capture: true, passive: true });
+      });
+
+      // محاولة فورية عند التحميل
+      playWelcomeChime(false);
 
       function dismissSplash(goToMenu) {
         clearTimeout(autoHideTimer);
@@ -322,14 +351,8 @@
         }, 420);
       }
 
-      soundBtn.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        soundBtn.textContent = soundEnabled ? 'إيقاف الصوت' : 'تشغيل الصوت';
-        if (soundEnabled) playWelcomeChime();
-      });
-
       enterBtn.addEventListener('click', () => {
-        if (soundEnabled) playWelcomeChime();
+        playWelcomeChime(true);
         dismissSplash(true);
       });
 
@@ -337,7 +360,7 @@
         splash.hidden = false;
         void splash.offsetWidth;
         splash.classList.remove('is-leaving');
-        if (soundEnabled) playWelcomeChime();
+        playWelcomeChime(true);
         scheduleAutoHide();
       });
 
