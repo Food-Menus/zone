@@ -14,10 +14,11 @@
   --text-secondary: #525866;
   --text-muted: #868e96;
 
-  --accent: #b83b2a;
-  --accent-hover: #962e20;
-  --accent-soft: #fdf2f0;
-  --accent-glow: rgba(184, 59, 42, 0.28);
+  /* Burnt Orange - متوافق مع الخلفية الداكنة للناف بار والفوتر */
+  --accent: #CC5500;
+  --accent-hover: #A34400;
+  --accent-soft: #FCF5F0;
+  --accent-glow: rgba(204, 85, 0, 0.30);
 
   --nav-bg: #14161a;
   --nav-border: #262a32;
@@ -28,7 +29,7 @@
   --admin-nav-border: #4a2320;
 
   --footer-bg: #14161a;
-  --footer-text: #9aa2b1;
+  --footer-text: #CC5500;
   --footer-border: #262a32;
 
   --border: #e2e5ea;
@@ -46,7 +47,7 @@
 
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
-  --shadow-nav: 0 14px 36px rgba(15, 18, 24, 0.34);
+  --shadow-nav: 0 14px 36px rgba(15, 18, 24, 0.38);
 
   --nav-height: 76px;
 }
@@ -71,7 +72,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding-bottom: 120px;
+  padding-bottom: 148px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -112,12 +113,12 @@ body {
 .site-header h1 {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #e5e7eb;
-  margin-top: 2px;
+  color: var(--accent);
+  margin-top: 4px;
 }
 
 .site-header .subtitle {
-  color: var(--footer-text);
+  color: var(--accent);
 }
 
 .subtitle {
@@ -175,7 +176,7 @@ body {
   font-weight: 700;
   background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid rgba(184, 59, 42, 0.2);
+  border: 1px solid rgba(204, 85, 0, 0.25);
 }
 
 /* Buttons */
@@ -421,11 +422,11 @@ tr:hover td {
 }
 
 /* =========================================================
-   FLOATING BOTTOM NAVIGATION BAR (Same Signature as Footer)
+   FLOATING BOTTOM NAVIGATION BAR (Always Above Footer)
    ========================================================= */
 .floating-nav {
   position: fixed;
-  bottom: 64px;
+  bottom: 84px;
   left: 50%;
   transform: translateX(-50%) translateY(0);
   z-index: 1000;
@@ -434,8 +435,6 @@ tr:hover td {
   gap: 6px;
   padding: 8px 12px;
   background: var(--nav-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--footer-border);
   border-top: 3px solid var(--accent);
   border-radius: var(--radius-pill);
@@ -458,7 +457,7 @@ tr:hover td {
 }
 
 .floating-nav.nav-hidden {
-  transform: translateX(-50%) translateY(calc(100% + 90px));
+  transform: translateX(-50%) translateY(calc(100% + 110px));
   opacity: 0;
   pointer-events: none;
 }
@@ -490,25 +489,24 @@ tr:hover td {
 }
 
 /* =========================================================
-   FOOTER (Always Anchored at Bottom, Visible Below Nav)
+   FOOTER (Anchored at Bottom, Clearly Below Nav)
    ========================================================= */
 .zone-footer {
   margin-top: auto;
   width: 100%;
   text-align: center;
-  padding: 18px 16px 20px;
-  font-size: 0.86rem;
+  padding: 20px 16px 24px;
+  font-size: 0.88rem;
   color: var(--footer-text);
   background: var(--footer-bg);
   border-top: 3px solid var(--accent);
-  box-shadow: 0 100vh 0 100vh var(--footer-bg);
   position: relative;
-  z-index: 900;
+  z-index: 1;
 }
 
 .zone-footer strong {
-  color: #ffffff;
-  font-weight: 700;
+  color: var(--accent);
+  font-weight: 800;
 }
 
 .hidden, [hidden] {
@@ -516,8 +514,11 @@ tr:hover td {
 }
 
 @media (max-width: 600px) {
+  body {
+    padding-bottom: 148px;
+  }
   .floating-nav {
-    bottom: 62px;
+    bottom: 82px;
     padding: 6px 8px;
     gap: 4px;
   }
