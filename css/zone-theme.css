@@ -1,47 +1,48 @@
 /* =====================================================
-   ZONE Theme - Unified Visual Identity
+   ZONE Theme — Grill Restaurant Edition
+   180° Visual Flip: Warm Fire & Smoke Identity
    Designed & Developed by Techno Science © 2027
    ===================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
 :root {
-  /* Backgrounds - Crisp bone/ice white split against bold crimson */
-  --zone-bg: #f6f4ef;
-  --zone-bg-2: #d90429;
-  --zone-bg-elevated: #ffffff;
-  --zone-surface: rgba(255, 255, 255, 0.96);
-  --zone-surface-2: rgba(217, 4, 41, 0.08);
-  --zone-surface-strong: #111111;
+  /* Backgrounds — Deep charcoal/smoke base with warm ember glow */
+  --zone-bg: #1a1410;              /* charred wood */
+  --zone-bg-2: #2b1d14;            /* smoked oak */
+  --zone-bg-elevated: #241c16;     /* raised surface */
+  --zone-surface: rgba(36, 28, 22, 0.94);
+  --zone-surface-2: rgba(255, 138, 31, 0.10);
+  --zone-surface-strong: #0e0a07;  /* pure grill grate */
 
-  /* Borders - Razor-sharp contrast */
-  --zone-border: rgba(17, 17, 17, 0.24);
-  --zone-border-glow: rgba(255, 30, 45, 0.88);
+  /* Borders — Warm ember edges */
+  --zone-border: rgba(255, 170, 90, 0.22);
+  --zone-border-glow: rgba(255, 120, 20, 0.85);
 
-  /* Text */
-  --zone-text: #111111;
-  --zone-muted: #4b5563;
+  /* Text — Warm cream on charcoal */
+  --zone-text: #f5e9d8;
+  --zone-muted: #b8a48c;
 
-  /* Brand colors - Crimson Fire x Stark Charcoal/White */
-  --zone-flame: #ff1e2d;
-  --zone-flame-2: #9e0019;
-  --zone-gold: #d90429;
-  --zone-gold-2: #ff4d5a;
-  --zone-silver: #111111;
+  /* Brand colors — Ember Orange x Golden Amber x Smoke */
+  --zone-flame: #ff7a1a;           /* live coal */
+  --zone-flame-2: #c2410c;         /* burnt ember */
+  --zone-gold: #f5a524;            /* grilled gold */
+  --zone-gold-2: #ffc46b;          /* toasted amber */
+  --zone-silver: #d6c7b2;          /* ash */
 
   /* Semantic */
   --zone-accent: var(--zone-flame);
   --zone-accent-dark: var(--zone-flame-2);
   --zone-accent-warm: var(--zone-gold-2);
-  --zone-success: #15803d;
-  --zone-danger: #b91c1c;
+  --zone-success: #4ade80;
+  --zone-danger: #f87171;
 
   /* Radii */
   --zone-radius: 20px;
   --zone-radius-sm: 12px;
 
-  /* Shadows */
-  --zone-shadow: 0 18px 45px rgba(17, 17, 17, 0.16);
-  --zone-glow: 0 0 38px rgba(255, 30, 45, 0.26);
+  /* Shadows — Deep smoke + warm glow */
+  --zone-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+  --zone-glow: 0 0 38px rgba(255, 122, 26, 0.22);
 
   --zone-font: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
 }
@@ -53,8 +54,8 @@ html, body {
   font-family: var(--zone-font);
   color: var(--zone-text);
   background:
-    radial-gradient(1200px 600px at 85% -10%, rgba(255, 106, 26, 0.14), transparent 60%),
-    radial-gradient(900px 500px at 10% 110%, rgba(212, 160, 74, 0.10), transparent 60%),
+    radial-gradient(1200px 600px at 85% -10%, rgba(255, 122, 26, 0.16), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(245, 165, 36, 0.12), transparent 60%),
     linear-gradient(180deg, var(--zone-bg) 0%, var(--zone-bg-2) 100%);
   background-attachment: fixed;
   min-height: 100vh;
@@ -75,9 +76,9 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 .zone-brand::before {
-  content: "🔥";
+  content: "🍖";
   font-size: 1.1rem;
-  filter: drop-shadow(0 0 8px rgba(255, 106, 26, 0.8));
+  filter: drop-shadow(0 0 8px rgba(255, 122, 26, 0.9));
 }
 
 /* ===== Buttons ===== */
@@ -109,15 +110,15 @@ a { color: inherit; }
 .btn-primary {
   background: linear-gradient(135deg, var(--zone-flame-2), var(--zone-flame));
   border-color: transparent;
-  color: #fff;
-  box-shadow: 0 10px 24px rgba(230, 57, 31, 0.35);
+  color: #1a0e05;
+  box-shadow: 0 10px 24px rgba(255, 122, 26, 0.35);
 }
-.btn-primary:hover { box-shadow: 0 14px 30px rgba(255, 106, 26, 0.45); }
+.btn-primary:hover { box-shadow: 0 14px 30px rgba(255, 165, 36, 0.45); }
 .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 
 .btn-secondary {
-  background: rgba(212, 160, 74, 0.10);
-  border-color: rgba(212, 160, 74, 0.35);
+  background: rgba(245, 165, 36, 0.12);
+  border-color: rgba(245, 165, 36, 0.40);
   color: var(--zone-gold-2);
 }
 
@@ -129,7 +130,7 @@ a { color: inherit; }
 .btn-website {
   background: linear-gradient(135deg, var(--zone-flame-2), var(--zone-flame));
   border-color: transparent;
-  color: #fff;
+  color: #1a0e05;
 }
 
 /* ===== Cards ===== */
@@ -150,7 +151,7 @@ a { color: inherit; }
 input, textarea, select, button { font-family: var(--zone-font); }
 input, textarea, select {
   width: 100%;
-  background: rgba(10, 8, 7, 0.75);
+  background: rgba(14, 10, 7, 0.80);
   border: 1px solid var(--zone-border);
   border-radius: var(--zone-radius-sm);
   color: var(--zone-text);
@@ -161,7 +162,7 @@ input, textarea, select {
 }
 input:focus, textarea:focus, select:focus {
   border-color: var(--zone-flame);
-  box-shadow: 0 0 0 3px rgba(255, 106, 26, 0.18);
+  box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.20);
 }
 label { font-weight: 700; color: var(--zone-gold-2); font-size: 0.88rem; }
 
@@ -179,7 +180,7 @@ label { font-weight: 700; color: var(--zone-gold-2); font-size: 0.88rem; }
 
 /* ===== Scrollbar ===== */
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #0a0807; }
+::-webkit-scrollbar-track { background: #0e0a07; }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, var(--zone-flame), var(--zone-gold));
   border-radius: 10px;
