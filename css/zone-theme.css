@@ -58,10 +58,9 @@
   padding: 0;
 }
 
-html,
-body {
-  height: 100%;
+html {
   scroll-behavior: smooth;
+  background-color: var(--footer-bg);
 }
 
 body {
@@ -72,7 +71,9 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding-bottom: 148px;
+  overflow-x: clip;
+  padding-bottom: 0;
+  margin-bottom: 0;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -103,7 +104,7 @@ body {
 }
 
 .zone-brand {
-  font-size: 1.45rem;
+  font-size: 2.45rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: #ffffff;
@@ -422,11 +423,11 @@ tr:hover td {
 }
 
 /* =========================================================
-   FLOATING BOTTOM NAVIGATION BAR (Always Above Footer)
+   FLOATING BOTTOM NAVIGATION BAR (Above Footer)
    ========================================================= */
 .floating-nav {
   position: fixed;
-  bottom: 84px;
+  bottom: 72px;
   left: 50%;
   transform: translateX(-50%) translateY(0);
   z-index: 1000;
@@ -457,7 +458,7 @@ tr:hover td {
 }
 
 .floating-nav.nav-hidden {
-  transform: translateX(-50%) translateY(calc(100% + 110px));
+  transform: translateX(-50%) translateY(calc(100% + 96px));
   opacity: 0;
   pointer-events: none;
 }
@@ -489,14 +490,20 @@ tr:hover td {
 }
 
 /* =========================================================
-   FOOTER (Anchored at Bottom, Clearly Below Nav)
+   FOOTER (5vh, Pinned to Bottom Edge, Zero Gap Below)
    ========================================================= */
 .zone-footer {
   margin-top: auto;
+  margin-bottom: 0;
+  flex-shrink: 0;
   width: 100%;
+  min-height: 5vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 20px 16px 24px;
-  font-size: 0.88rem;
+  padding: 12px 16px;
+  font-size: 0.86rem;
   color: var(--footer-text);
   background: var(--footer-bg);
   border-top: 3px solid var(--accent);
@@ -514,11 +521,8 @@ tr:hover td {
 }
 
 @media (max-width: 600px) {
-  body {
-    padding-bottom: 148px;
-  }
   .floating-nav {
-    bottom: 82px;
+    bottom: 70px;
     padding: 6px 8px;
     gap: 4px;
   }
