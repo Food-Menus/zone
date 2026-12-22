@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إدارة العروض | Offers</title>
+  <title>إدارة العروض | ZONE</title>
   <script src="../js/guard.js" data-role="any"></script>
+  <link rel="stylesheet" href="../css/zone-theme.css" />
   <link rel="stylesheet" href="../css/offer.css" />
 </head>
 <body>
   <div class="container">
     <header class="page-header">
+      <div class="zone-brand">ZONE</div>
       <h1>إدارة العروض</h1>
-      <p>إضافة، تعديل، وحذف العروض مع حفظ الصور على Google Drive والبيانات على Google Sheets</p>
+      <p>أضف وعدّل واحذف العروض بسهولة، مع معاينة الصور قبل الحفظ.</p>
       <nav class="header-actions" style="margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
         <a href="dashboard.html" class="btn btn-secondary">الداشبورد</a>
         <a href="orders-manager.html" class="btn btn-secondary">الطلبات</a>
@@ -32,17 +34,14 @@
             <label for="offerId">رقم العرض (تلقائي)</label>
             <input type="text" id="offerId" readonly />
           </div>
-
           <div class="form-group">
             <label for="offerName">اسم العرض *</label>
             <input type="text" id="offerName" placeholder="مثال: عرض اللمة" required />
           </div>
-
           <div class="form-group">
             <label for="priceInside">السعر جوه العرض (ج.م) *</label>
             <input type="number" id="priceInside" step="0.01" min="0" placeholder="مثال: 150" required />
           </div>
-
           <div class="form-group">
             <label for="priceOutside">السعر بره العرض (ج.م) *</label>
             <input type="number" id="priceOutside" step="0.01" min="0" placeholder="مثال: 220" required />
@@ -58,25 +57,17 @@
           <div class="image-upload-box">
             <label for="img1">الصورة الأساسية</label>
             <input type="file" id="img1" accept="image/*" />
-            <div class="preview-wrapper" id="preview1">
-              <span>لا توجد صورة</span>
-            </div>
+            <div class="preview-wrapper" id="preview1"><span>لا توجد صورة</span></div>
           </div>
-
           <div class="image-upload-box">
             <label for="img2">الصورة الثانوية</label>
             <input type="file" id="img2" accept="image/*" />
-            <div class="preview-wrapper" id="preview2">
-              <span>لا توجد صورة</span>
-            </div>
+            <div class="preview-wrapper" id="preview2"><span>لا توجد صورة</span></div>
           </div>
-
           <div class="image-upload-box">
             <label for="img3">الصورة الثالثة</label>
             <input type="file" id="img3" accept="image/*" />
-            <div class="preview-wrapper" id="preview3">
-              <span>لا توجد صورة</span>
-            </div>
+            <div class="preview-wrapper" id="preview3"><span>لا توجد صورة</span></div>
           </div>
         </div>
 
@@ -92,7 +83,6 @@
         <h2>العروض السابقة</h2>
         <button type="button" id="refreshBtn" class="btn btn-secondary">تحديث القائمة</button>
       </div>
-
       <div class="table-responsive">
         <table class="offers-table">
           <thead>
@@ -105,9 +95,7 @@
             </tr>
           </thead>
           <tbody id="offersTableBody">
-            <tr>
-              <td colspan="5" class="text-center">جاري تحميل العروض...</td>
-            </tr>
+            <tr><td colspan="5" class="text-center">جاري تحميل العروض...</td></tr>
           </tbody>
         </table>
       </div>
@@ -124,6 +112,10 @@
       <div id="modalImagesGrid" class="modal-images-grid"></div>
     </div>
   </div>
+
+  <footer class="zone-footer">
+    Designed &amp; Developed by <strong>Techno Science</strong> © 2027
+  </footer>
 
   <script src="../js/offer.js"></script>
 </body>

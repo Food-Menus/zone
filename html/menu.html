@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المنيو - العروض والمنتجات</title>
+  <title>المنيو | ZONE</title>
+  <link rel="stylesheet" href="../css/zone-theme.css" />
   <link rel="stylesheet" href="../css/menu.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-content">
+      <div class="zone-brand">ZONE</div>
       <h1>قائمة الطعام والعروض</h1>
       <nav class="header-actions">
         <a href="follw-order.html" class="manager-link">تتبع طلبك</a>
@@ -19,15 +21,9 @@
   </header>
 
   <main class="container">
-    <!-- 1. قسم البحث -->
     <section class="search-section">
       <div class="search-box">
-        <input
-          type="text"
-          id="search-input"
-          placeholder="ابحث عن منتج أو عرض... (مثال: برجر، صحاب)"
-          autocomplete="off"
-        />
+        <input type="text" id="search-input" placeholder="ابحث عن منتج أو عرض..." autocomplete="off" />
         <button id="clear-search" class="clear-search-btn" title="مسح البحث" style="display: none;">✕</button>
       </div>
       <div id="search-results-container" class="search-results-container" style="display: none;">
@@ -36,7 +32,6 @@
       </div>
     </section>
 
-    <!-- 2. قسم العروض -->
     <section id="offers-section" class="offers-section">
       <div class="section-header-row">
         <h2 class="section-title">🔥 العروض المميزة</h2>
@@ -51,7 +46,6 @@
       <div class="slider-dots" id="offers-dots"></div>
     </section>
 
-    <!-- 3. قسم التصفية -->
     <section class="filter-section">
       <span class="filter-label">تصفية:</span>
       <div class="filter-buttons">
@@ -61,7 +55,6 @@
       </div>
     </section>
 
-    <!-- 4. قسم المنتجات -->
     <section id="catalog-section" class="catalog-section">
       <h2 class="section-title" id="catalog-title">المنتجات</h2>
       <div id="products-grid" class="products-grid">
@@ -76,6 +69,10 @@
     <span class="cart-count" id="cart-count">0</span>
     <span class="cart-label">إتمام الطلب</span>
   </a>
+
+  <footer class="zone-footer">
+    Designed &amp; Developed by <strong>Techno Science</strong> © 2027
+  </footer>
 
   <script src="../js/config.js"></script>
   <script src="../js/menu.js"></script>

@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>إدارة المنتجات</title>
+  <title>إدارة المنتجات | ZONE</title>
   <script src="../js/guard.js" data-role="any"></script>
+  <link rel="stylesheet" href="../css/zone-theme.css">
   <link rel="stylesheet" href="../css/products.css">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
+        <div class="zone-brand">ZONE</div>
         <h1>إدارة المنتجات</h1>
-        <span class="subtitle">ربط مباشر مع Google Sheets وDrive</span>
+        <span class="subtitle">أضف وعدّل أصناف المنيو بسهولة</span>
       </div>
       <nav class="header-actions">
         <a href="dashboard.html" class="back-link">الداشبورد</a>
@@ -36,12 +38,10 @@
             <label for="product-id">رقم المنتج (تلقائي)</label>
             <input type="text" id="product-id" readonly>
           </div>
-
           <div class="field">
             <label for="product-name">اسم المنتج</label>
-            <input type="text" id="product-name" placeholder="مثال: قهوة تركي" required>
+            <input type="text" id="product-name" placeholder="مثال: فراخ مشوية" required>
           </div>
-
           <div class="field">
             <label for="product-price">سعر المنتج</label>
             <input type="number" id="product-price" step="0.01" min="0" placeholder="0.00" required>
@@ -53,7 +53,6 @@
             <label for="product-description">وصف المنتج (اختياري)</label>
             <textarea id="product-description" rows="2" placeholder="وصف مختصر للمنتج..."></textarea>
           </div>
-
           <div class="field">
             <label for="product-ingredients">مكونات المنتج</label>
             <textarea id="product-ingredients" rows="2" placeholder="اكتب المكونات..."></textarea>
@@ -69,7 +68,6 @@
               <span class="empty-preview" id="empty-main">لا توجد صورة</span>
             </div>
           </div>
-
           <div class="image-box">
             <label for="sub-image-1">صورة ثانوية أولى</label>
             <input type="file" id="sub-image-1" accept="image/*">
@@ -78,7 +76,6 @@
               <span class="empty-preview" id="empty-sub1">لا توجد صورة</span>
             </div>
           </div>
-
           <div class="image-box">
             <label for="sub-image-2">صورة ثانوية ثانية</label>
             <input type="file" id="sub-image-2" accept="image/*">
@@ -104,9 +101,8 @@
           <h2>المنتجات المحفوظة</h2>
           <span id="results-count" class="subtitle">0 منتج</span>
         </div>
-
         <div class="search-box">
-          <input type="search" id="search-input" autocomplete="off" placeholder="ابحث بأي حرف (الاسم، الرقم، السعر، المكونات)...">
+          <input type="search" id="search-input" autocomplete="off" placeholder="ابحث بالاسم، الرقم، السعر، المكونات...">
           <button type="button" id="clear-search-btn" class="btn btn-secondary" hidden>مسح</button>
         </div>
       </div>
@@ -140,6 +136,10 @@
       <div class="modal-body" id="modal-images-grid"></div>
     </div>
   </div>
+
+  <footer class="zone-footer">
+    Designed &amp; Developed by <strong>Techno Science</strong> © 2027
+  </footer>
 
   <script src="../js/products.js"></script>
 </body>
