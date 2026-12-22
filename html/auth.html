@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم - الأدمن</title>
+  <script src="../js/guard.js" data-role="admin"></script>
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+  <section class="admin-shell">
+    <div class="admin-header">
+      <div>
+        <h1>لوحة التحكم</h1>
+        <p id="adminInfo" class="login-subtitle" style="text-align:right;margin:0.35rem 0 0;"></p>
+      </div>
+      <button type="button" id="logoutBtn" class="btn-logout">تسجيل الخروج</button>
+    </div>
+    <p>أهلاً بك يا أدمن، الجلسة موثقة من Apps Script.</p>
+  </section>
+
+  <script>
+    const session = JSON.parse(sessionStorage.getItem("auth_session") || "{}");
+    const infoEl = document.getElementById("adminInfo");
+    if (infoEl && session.username) {
+      infoEl.textContent = `المستخدم: ${session.username} | الصلاحية: ${session.role}`;
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      if (typeof window.logoutUser === "function") {
+        window.logoutUser();
+      } else {
+        sessionStorage.removeItem("auth_session");
+        window.location.replace("../html/login.html");
+      }
+    });
+  </script>
+</body>
+</html>

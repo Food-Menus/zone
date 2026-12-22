@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول</title>
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+  <main class="login-card">
+    <h2>تسجيل الدخول</h2>
+    <p class="login-subtitle">التحقق يتم عبر خادم Apps Script</p>
+
+    <form id="loginForm" novalidate>
+      <div class="input-group">
+        <label for="username">اسم المستخدم</label>
+        <input type="text" id="username" name="username" required autocomplete="username">
+      </div>
+
+      <div class="input-group">
+        <label for="password">كلمة المرور</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn-primary">دخول</button>
+      <p id="errorMsg" class="error-msg" role="alert"></p>
+    </form>
+  </main>
+
+  <script src="../js/auth.js"></script>
+</body>
+</html>
