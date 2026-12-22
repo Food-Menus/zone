@@ -494,3 +494,16 @@ tr:hover td {
     font-size: 0.82rem;
   }
 }
+
+.slider-btn.btn-secondary {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.slider-btn.btn-secondary:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
