@@ -5,43 +5,43 @@
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
 :root {
-  /* Backgrounds */
-  --zone-bg: #8b6409;
-  --zone-bg-2: #d4a04a;
-  --zone-bg-elevated: #1b1411;
-  --zone-surface: rgba(24, 18, 15, 0.92);
-  --zone-surface-2: rgba(36, 26, 20, 0.92);
-  --zone-surface-strong: rgba(16, 12, 10, 0.96);
+  /* Backgrounds - High-contrast charcoal + punchy mustard/amber split */
+  --zone-bg: #0b0c0e;
+  --zone-bg-2: #f4b400;
+  --zone-bg-elevated: #141619;
+  --zone-surface: rgba(18, 20, 24, 0.94);
+  --zone-surface-2: rgba(244, 180, 0, 0.14);
+  --zone-surface-strong: rgba(8, 9, 11, 0.98);
 
-  /* Borders */
-  --zone-border: rgba(212, 160, 74, 0.28);
-  --zone-border-glow: rgba(255, 120, 40, 0.65);
+  /* Borders - Sharp contrast & hot chili glow */
+  --zone-border: rgba(244, 180, 0, 0.48);
+  --zone-border-glow: rgba(255, 42, 31, 0.85);
 
   /* Text */
-  --zone-text: #fdf6ec;
-  --zone-muted: #b9a48f;
+  --zone-text: #ffffff;
+  --zone-muted: #c8cdd5;
 
-  /* Brand colors */
-  --zone-flame: #ff6a1a;
-  --zone-flame-2: #e6391f;
-  --zone-gold: #d4a04a;
-  --zone-gold-2: #f3c97a;
-  --zone-silver: #d9dde3;
+  /* Brand colors - Chili Red x Electric Mustard */
+  --zone-flame: #ff2a1f;
+  --zone-flame-2: #b91c1c;
+  --zone-gold: #f4b400;
+  --zone-gold-2: #ffe600;
+  --zone-silver: #e5e7eb;
 
   /* Semantic */
   --zone-accent: var(--zone-flame);
   --zone-accent-dark: var(--zone-flame-2);
-  --zone-accent-warm: var(--zone-gold);
-  --zone-success: #22c55e;
-  --zone-danger: #ef4444;
+  --zone-accent-warm: var(--zone-gold-2);
+  --zone-success: #16a34a;
+  --zone-danger: #ff2a1f;
 
   /* Radii */
   --zone-radius: 20px;
   --zone-radius-sm: 12px;
 
   /* Shadows */
-  --zone-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
-  --zone-glow: 0 0 42px rgba(255, 106, 26, 0.12);
+  --zone-shadow: 0 18px 45px rgba(0, 0, 0, 0.72);
+  --zone-glow: 0 0 42px rgba(255, 42, 31, 0.28);
 
   --zone-font: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
 }
