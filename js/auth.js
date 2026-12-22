@@ -53,7 +53,7 @@ loginForm.addEventListener("submit", async (e) => {
     );
 
     const targetPage =
-      data.role === "admin" ? "../html/auth.html" : "../html/orders-manager.html";
+      data.role === "admin" ? "../html/login.html" : "../html/orders-manager.html";
     window.location.replace(targetPage);
   } catch (err) {
     errorMsg.textContent = "تعذر الاتصال بخادم التحقق، حاول مرة أخرى.";
