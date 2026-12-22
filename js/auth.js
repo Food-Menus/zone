@@ -59,7 +59,7 @@ loginForm.addEventListener("submit", async (e) => {
     );
 
     // ينقل لصفحة إدارة الطلبات مباشرة
-    window.location.replace("../html/orders-manager.html");
+    window.location.replace("../html/dashboard.html");
   } catch (err) {
     console.error("Login error:", err);
     errorMsg.textContent =

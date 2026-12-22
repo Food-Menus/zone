@@ -1,9 +1,10 @@
 (async function () {
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwMgbCRV8ejHE-v0rBPqVyMtFQcEaI_i_ITqpbU84uDzk-dPS04SJgMqQgfzTl0Px4/exec";
   const LOGIN_PATH = "../html/auth.html";
-  const requiredRole = (document.currentScript?.dataset?.role || "").toLowerCase().trim();
 
-  // لو الصفحة الحالية هي صفحة الدخول، متشغلش الحارس
+  const currentScript = document.currentScript;
+  const requiredRole = (currentScript?.dataset?.role || "any").toLowerCase().trim();
+
   const fileName = window.location.pathname.split("/").pop().toLowerCase();
   if (fileName === "auth.html" || fileName === "login.html") {
     return;
@@ -30,12 +31,8 @@
     return kickOut("invalid_session_json");
   }
 
-  if (!session || !session.token || !session.exp) {
-    return kickOut("missing_token_or_exp");
-  }
-
-  if (Date.now() > Number(session.exp)) {
-    return kickOut("token_expired");
+  if (!session || !session.token || !session.exp || Date.now() > Number(session.exp)) {
+    return kickOut("missing_or_expired_session");
   }
 
   try {
@@ -56,11 +53,15 @@
     const userRole = String(data.role || "").toLowerCase().trim();
 
     if (!data.ok) {
-      return kickOut("verify_failed: " + (data.error || "no_ok"));
+      return kickOut("verify_failed");
     }
 
-    if (requiredRole && userRole !== requiredRole) {
+    if (requiredRole !== "any" && requiredRole !== "user" && userRole !== requiredRole) {
       return kickOut(`role_mismatch: got=${userRole}, expected=${requiredRole}`);
+    }
+
+    if (requiredRole === "user" && !["user", "admin"].includes(userRole)) {
+      return kickOut(`role_mismatch: got=${userRole}`);
     }
 
     sessionStorage.setItem(
