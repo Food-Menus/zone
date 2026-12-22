@@ -3,105 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الداشبورد | ZONE</title>
+  <title>لوحة التحكم | ZONE</title>
   <script src="../js/guard.js" data-role="any"></script>
   <link rel="stylesheet" href="../css/zone-theme.css" />
-  <link rel="stylesheet" href="../css/auth.css" />
   <style>
-    .dash-shell {
-      width: min(900px, 94%);
-      margin: 24px auto;
-      padding: clamp(18px, 4vw, 30px);
-      border-radius: var(--zone-radius);
-      background: var(--zone-surface);
-      border: 1px solid var(--zone-border);
-      box-shadow: var(--zone-shadow), var(--zone-glow);
-    }
-    .dash-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.8rem;
-      flex-wrap: wrap;
-    }
     .dash-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
     }
     .dash-card {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding: 1.35rem;
-      border-radius: 14px;
+      padding: 22px;
+      border-radius: var(--radius-md);
       text-decoration: none;
-      color: var(--zone-text);
-      background: var(--zone-surface-2);
-      border: 1px solid var(--zone-border);
-      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      color: var(--text-main);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
     }
     .dash-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--zone-border-glow);
-      box-shadow: 0 10px 24px rgba(255, 106, 26, 0.16);
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
     }
-    .dash-card h3 { font-size: 1.05rem; color: var(--zone-gold-2); margin: 0; }
-    .dash-card p { font-size: 0.85rem; color: var(--zone-muted); margin: 0; line-height: 1.7; }
-
-    @media (max-width: 520px) {
-      .dash-top { flex-direction: column; align-items: flex-start; }
+    .dash-card h3 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .dash-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
     }
   </style>
 </head>
 <body>
-  <section class="dash-shell">
-    <div class="dash-top">
-      <div>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand-group">
         <div class="zone-brand">ZONE</div>
-        <h1>لوحة التحكم</h1>
-        <p id="userMeta" class="login-subtitle" style="text-align:right;margin:0.35rem 0 0;"></p>
+        <h1>لوحة التحكم الإدارية</h1>
+        <p id="userMeta" class="subtitle"></p>
       </div>
-      <div style="display:flex; gap:0.5rem; flex-wrap: wrap;">
-        <a href="menu.html" class="btn btn-secondary">معاينة المنيو</a>
-        <button type="button" id="logoutBtn" class="btn btn-secondary">تسجيل الخروج</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="menu.html" class="btn btn-secondary">عرض المنيو</a>
+        <button type="button" id="logoutBtn" class="btn btn-logout">تسجيل الخروج</button>
       </div>
     </div>
+  </header>
 
+  <main class="container">
     <div class="dash-grid">
       <a href="orders-manager.html" class="dash-card">
-        <h3>📦 عرض الطلبات</h3>
-        <p>إدارة ومتابعة الطلبات الحالية</p>
+        <h3>إدارة الطلبات</h3>
+        <p>متابعة وتحديث حالات الطلبات الواردة</p>
       </a>
       <a href="products.html" class="dash-card">
-        <h3>🍔 إدارة المنتجات</h3>
-        <p>إضافة وتعديل وحذف أصناف المنيو</p>
+        <h3>إدارة المنتجات</h3>
+        <p>إضافة وتعديل وحذف أصناف قائمة الطعام</p>
       </a>
       <a href="offer.html" class="dash-card">
-        <h3>🏷️ إدارة العروض</h3>
-        <p>إنشاء وتعديل العروض والخصومات</p>
-      </a>
-      <a href="auth.html" class="dash-card">
-        <h3>🔐 صلاحيات الأدمن</h3>
-        <p>صفحة التحقق الخاصة بالأدمن</p>
+        <h3>إدارة العروض</h3>
+        <p>إنشاء وتعديل العروض والأسعار الخاصة</p>
       </a>
       <a href="reports.html" class="dash-card">
-        <h3>📊 التقارير</h3>
-        <p>الانتقال لصفحة التقارير</p>
+        <h3>التقارير</h3>
+        <p>مراجعة المبيعات والبيانات الدورية</p>
+      </a>
+      <a href="auth.html" class="dash-card">
+        <h3>صلاحيات الإدارة</h3>
+        <p>إعدادات الوصول والتحقق من الحساب</p>
       </a>
     </div>
-  </section>
+  </main>
 
   <footer class="zone-footer">
     Designed &amp; Developed by <strong>Techno Science</strong> © 2027
   </footer>
 
+  <!-- ناف بار الأدمن الطائر -->
+  <nav class="floating-nav admin-nav" aria-label="تنقل الإدارة">
+    <a href="dashboard.html" class="active">الرئيسية</a>
+    <a href="orders-manager.html">الطلبات</a>
+    <a href="products.html">المنتجات</a>
+    <a href="offer.html">العروض</a>
+    <a href="reports.html">التقارير</a>
+  </nav>
+
   <script>
     const session = JSON.parse(sessionStorage.getItem("auth_session") || "{}");
     const metaEl = document.getElementById("userMeta");
     if (metaEl && session.username) {
-      metaEl.textContent = `المستخدم: ${session.username} | الصلاحية: ${session.role || "user"}`;
+      metaEl.textContent = `المستخدم: ${session.username}`;
     }
 
     document.getElementById("logoutBtn").addEventListener("click", () => {

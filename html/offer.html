@@ -9,19 +9,17 @@
   <link rel="stylesheet" href="../css/offer.css" />
 </head>
 <body>
-  <div class="container">
-    <header class="page-header">
-      <div class="zone-brand">ZONE</div>
-      <h1>إدارة العروض</h1>
-      <p>أضف وعدّل واحذف العروض بسهولة، مع معاينة الصور قبل الحفظ.</p>
-      <nav class="header-actions" style="margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
-        <a href="dashboard.html" class="btn btn-secondary">الداشبورد</a>
-        <a href="orders-manager.html" class="btn btn-secondary">الطلبات</a>
-        <a href="products.html" class="btn btn-secondary">المنتجات</a>
-        <a href="menu.html" class="btn btn-secondary">المنيو</a>
-      </nav>
-    </header>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand-group">
+        <div class="zone-brand">ZONE</div>
+        <h1>إدارة العروض</h1>
+        <span class="subtitle">إنشاء وتعديل العروض والخصومات مع معاينة الصور قبل الحفظ</span>
+      </div>
+    </div>
+  </header>
 
+  <main class="container">
     <section class="card">
       <div class="card-header">
         <h2 id="formTitle">إضافة عرض جديد</h2>
@@ -31,7 +29,7 @@
       <form id="offerForm">
         <div class="form-grid">
           <div class="form-group">
-            <label for="offerId">رقم العرض (تلقائي)</label>
+            <label for="offerId">رقم العرض</label>
             <input type="text" id="offerId" readonly />
           </div>
           <div class="form-group">
@@ -39,18 +37,18 @@
             <input type="text" id="offerName" placeholder="مثال: عرض اللمة" required />
           </div>
           <div class="form-group">
-            <label for="priceInside">السعر جوه العرض (ج.م) *</label>
+            <label for="priceInside">السعر داخل العرض (ج.م) *</label>
             <input type="number" id="priceInside" step="0.01" min="0" placeholder="مثال: 150" required />
           </div>
           <div class="form-group">
-            <label for="priceOutside">السعر بره العرض (ج.م) *</label>
+            <label for="priceOutside">السعر خارج العرض (ج.م) *</label>
             <input type="number" id="priceOutside" step="0.01" min="0" placeholder="مثال: 220" required />
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group" style="margin-bottom:16px;">
           <label for="offerComponents">مكونات العرض *</label>
-          <textarea id="offerComponents" rows="3" placeholder="اكتب مكونات العرض بالتفصيل..." required></textarea>
+          <textarea id="offerComponents" rows="3" placeholder="اكتب مكونات العرض بالتفصيل" required></textarea>
         </div>
 
         <div class="images-grid">
@@ -71,9 +69,9 @@
           </div>
         </div>
 
-        <div class="form-actions">
+        <div class="form-actions" style="display:flex; align-items:center; gap:12px; margin-top:16px;">
           <button type="submit" id="submitBtn" class="btn btn-primary">حفظ العرض</button>
-          <span id="statusMsg" class="status-msg"></span>
+          <span id="statusMsg" class="status-msg" style="margin:0;"></span>
         </div>
       </form>
     </section>
@@ -89,25 +87,25 @@
             <tr>
               <th>رقم العرض</th>
               <th>اسم العرض</th>
-              <th>السعر (جوه / بره)</th>
+              <th>السعر (داخل / خارج)</th>
               <th>الصور</th>
               <th>إجراءات</th>
             </tr>
           </thead>
           <tbody id="offersTableBody">
-            <tr><td colspan="5" class="text-center">جاري تحميل العروض...</td></tr>
+            <tr><td colspan="5" style="text-align:center;">جاري التحميل...</td></tr>
           </tbody>
         </table>
       </div>
     </section>
-  </div>
+  </main>
 
   <div id="imagesModal" class="modal hidden">
     <div class="modal-backdrop" id="closeModalBackdrop"></div>
     <div class="modal-content">
       <div class="modal-header">
         <h3 id="modalTitle">صور العرض</h3>
-        <button type="button" id="closeModalBtn" class="btn-close">&times;</button>
+        <button type="button" id="closeModalBtn" class="btn-close" aria-label="إغلاق">×</button>
       </div>
       <div id="modalImagesGrid" class="modal-images-grid"></div>
     </div>
@@ -116,6 +114,15 @@
   <footer class="zone-footer">
     Designed &amp; Developed by <strong>Techno Science</strong> © 2027
   </footer>
+
+  <!-- ناف بار الأدمن الطائر -->
+  <nav class="floating-nav admin-nav" aria-label="تنقل الإدارة">
+    <a href="dashboard.html">الرئيسية</a>
+    <a href="orders-manager.html">الطلبات</a>
+    <a href="products.html">المنتجات</a>
+    <a href="offer.html" class="active">العروض</a>
+    <a href="reports.html">التقارير</a>
+  </nav>
 
   <script src="../js/offer.js"></script>
 </body>

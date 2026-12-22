@@ -10,44 +10,52 @@
 <body>
   <header class="site-header">
     <div class="container header-content">
-      <div class="zone-brand">ZONE</div>
-      <h1>إتمام الطلب</h1>
-      <nav class="header-actions">
-        <a href="menu.html" class="back-link">← الرجوع للمنيو</a>
-        <a href="follw-order.html" class="back-link">تتبع طلبك</a>
-      </nav>
+      <div class="brand-group">
+        <div class="zone-brand">ZONE</div>
+        <h1>سلة المشتريات وإتمام الطلب</h1>
+      </div>
     </div>
   </header>
 
   <main class="container order-layout">
     <section class="panel">
-      <h2>سلة المشتريات</h2>
-      <div id="cart-items" class="cart-items"></div>
-      <div class="total-bar">
-        <span>الإجمالي الكلي:</span>
-        <strong id="grand-total">0 ج.م</strong>
+      <div class="card-header">
+        <h2>الطلبات المختارة</h2>
+      </div>
+      <div id="cart-items" class="cart-items">
+        <p class="loading-text">جاري التحميل...</p>
+      </div>
+      <div class="total-bar" style="display:flex; justify-content:space-between; padding-top:16px; border-top:1px solid var(--border); font-size:1.1rem; margin-top:16px;">
+        <span>الإجمالي:</span>
+        <strong id="grand-total" style="color: var(--accent);">0 ج.م</strong>
       </div>
     </section>
 
     <section class="panel">
-      <h2>بيانات التوصيل</h2>
-      <form id="order-form" class="order-form">
-        <label>الاسم بالكامل
-          <input type="text" id="customer-name" required placeholder="اكتب اسمك" />
-        </label>
-        <label>رقم التليفون
+      <div class="card-header">
+        <h2>بيانات التوصيل</h2>
+      </div>
+      <form id="order-form" class="order-form" style="display:grid; gap:14px;">
+        <div>
+          <label for="customer-name">الاسم بالكامل</label>
+          <input type="text" id="customer-name" required placeholder="الاسم بالكامل" />
+        </div>
+        <div>
+          <label for="customer-phone">رقم الهاتف</label>
           <input type="tel" id="customer-phone" required placeholder="01xxxxxxxxx" />
-        </label>
-        <label>العنوان
-          <input type="text" id="customer-address" required placeholder="المنطقة / الشارع / رقم العمارة" />
-        </label>
-        <label>وصف للعنوان (علامة مميزة)
-          <textarea id="address-notes" rows="3" placeholder="مثال: الدور الثالث شقة 6 بجوار..."></textarea>
-        </label>
+        </div>
+        <div>
+          <label for="customer-address">العنوان بالتفصيل</label>
+          <input type="text" id="customer-address" required placeholder="المنطقة / الشارع / رقم المبنى" />
+        </div>
+        <div>
+          <label for="address-notes">ملاحظات العنوان</label>
+          <textarea id="address-notes" rows="3" placeholder="الدور، الشقة، أو علامة مميزة"></textarea>
+        </div>
 
-        <div class="action-buttons">
-          <button type="button" id="btn-whatsapp" class="btn-whatsapp">إرسال عبر الواتساب</button>
-          <button type="button" id="btn-website" class="btn-website">إرسال عبر الموقع</button>
+        <div class="action-buttons" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+          <button type="button" id="btn-website" class="btn-website" style="flex:1;">تأكيد الطلب عبر الموقع</button>
+          <button type="button" id="btn-whatsapp" class="btn-whatsapp" style="flex:1;">إرسال عبر واتساب</button>
         </div>
         <p id="order-status-msg" class="status-msg"></p>
       </form>
@@ -57,6 +65,14 @@
   <footer class="zone-footer">
     Designed &amp; Developed by <strong>Techno Science</strong> © 2027
   </footer>
+
+  <!-- ناف بار العميل الطائر -->
+  <nav class="floating-nav" aria-label="التنقل الرئيسي">
+    <a href="menu.html">المنيو</a>
+    <a href="order.html" class="active">السلة</a>
+    <a href="follw-order.html">تتبع الطلب</a>
+    <a href="login.html">الإدارة</a>
+  </nav>
 
   <script src="../js/config.js"></script>
   <script src="../js/order.js"></script>

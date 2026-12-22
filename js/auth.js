@@ -1,78 +1,62 @@
-const APPS_SCRIPT_URL =
-  (window.APP_CONFIG && window.APP_CONFIG.AUTH_API_URL) ||
-  'https://script.google.com/macros/s/AKfycbwMgbCRV8ejHE-v0rBPqVyMtFQcEaI_i_ITqpbU84uDzk-dPS04SJgMqQgfzTl0Px4/exec';
-const SESSION_KEY = (window.APP_CONFIG && window.APP_CONFIG.SESSION_STORAGE_KEY) || 'auth_session';
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صلاحيات الأدمن | ZONE</title>
+  <script src="../js/guard.js" data-role="admin"></script>
+  <link rel="stylesheet" href="../css/zone-theme.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand-group">
+        <div class="zone-brand">ZONE</div>
+        <h1>صلاحيات الإدارة</h1>
+        <p id="adminInfo" class="subtitle"></p>
+      </div>
+      <button type="button" id="logoutBtn" class="btn-logout">تسجيل الخروج</button>
+    </div>
+  </header>
 
-const loginForm = document.getElementById('loginForm');
-const submitBtn = document.getElementById('submitBtn');
-const errorMsg = document.getElementById('errorMsg');
+  <main class="container">
+    <section class="admin-shell">
+      <div class="card-header">
+        <h2>حالة الحساب</h2>
+      </div>
+      <p class="subtitle">مرحباً بك. هذه الصفحة مخصصة لصلاحيات الإدارة العليا فقط.</p>
+    </section>
+  </main>
 
-function normalizeExpMs(exp) {
-  const n = Number(exp);
-  if (!Number.isFinite(n) || n <= 0) return Date.now() + 8 * 60 * 60 * 1000;
-  return n < 1e12 ? n * 1000 : n;
-}
+  <footer class="zone-footer">
+    Designed &amp; Developed by <strong>Techno Science</strong> © 2027
+  </footer>
 
-loginForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
+  <!-- ناف بار الأدمن الطائر -->
+  <nav class="floating-nav admin-nav" aria-label="تنقل الإدارة">
+    <a href="dashboard.html">الرئيسية</a>
+    <a href="orders-manager.html">الطلبات</a>
+    <a href="products.html">المنتجات</a>
+    <a href="offer.html">العروض</a>
+    <a href="reports.html">التقارير</a>
+  </nav>
 
-  const username = document.getElementById('username').value.trim();
-  const password = document.getElementById('password').value;
+  <script>
+    const session = JSON.parse(sessionStorage.getItem("auth_session") || "{}");
+    const infoEl = document.getElementById("adminInfo");
+    if (infoEl && session.username) {
+      infoEl.textContent = `المستخدم: ${session.username} | الصلاحية: ${session.role}`;
+    }
 
-  errorMsg.textContent = '';
-
-  if (!username || !password) {
-    errorMsg.textContent = 'من فضلك أدخل اسم المستخدم وكلمة المرور.';
-    return;
-  }
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'جاري التحقق...';
-
-  try {
-    const response = await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'login',
-        username,
-        password
-      })
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      if (typeof window.logoutUser === "function") {
+        window.logoutUser();
+      } else {
+        sessionStorage.removeItem("auth_session");
+        window.location.replace("login.html");
+      }
     });
-
-    if (!response.ok) {
-      throw new Error(`HTTP_${response.status}`);
-    }
-
-    const rawText = await response.text();
-    let data;
-    try {
-      data = JSON.parse(rawText);
-    } catch {
-      throw new Error('INVALID_JSON');
-    }
-
-    if (!data.ok || !data.token) {
-      errorMsg.textContent = 'بيانات الدخول غير صحيحة أو الحساب غير مفعل.';
-      return;
-    }
-
-    sessionStorage.setItem(
-      SESSION_KEY,
-      JSON.stringify({
-        username: data.username,
-        role: String(data.role || 'user').toLowerCase().trim(),
-        token: data.token,
-        exp: normalizeExpMs(data.exp)
-      })
-    );
-
-    window.location.replace('dashboard.html');
-  } catch (err) {
-    console.error('Login error:', err);
-    errorMsg.textContent = 'تعذر الاتصال بالخادم حالياً، حاول مرة أخرى.';
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'دخول';
-  }
-});
+  </script>
+</body>
+</html>

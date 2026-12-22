@@ -11,27 +11,32 @@
 <body>
   <header class="site-header">
     <div class="container header-content">
-      <div class="zone-brand">ZONE</div>
-      <h1>إدارة الطلبات</h1>
-      <nav class="header-actions">
-        <button id="btn-refresh" class="btn btn-secondary">تحديث</button>
-        <a href="dashboard.html" class="back-link">الداشبورد</a>
-        <a href="products.html" class="back-link">المنتجات</a>
-        <a href="offer.html" class="back-link">العروض</a>
-        <a href="menu.html" class="back-link">المنيو</a>
-      </nav>
+      <div class="brand-group">
+        <div class="zone-brand">ZONE</div>
+        <h1>إدارة الطلبات</h1>
+      </div>
+      <button id="btn-refresh" class="btn btn-secondary">تحديث القائمة</button>
     </div>
   </header>
 
   <main class="container">
     <div id="orders-list" class="orders-list">
-      <p class="loading-text">جاري تحميل الطلبات...</p>
+      <p class="loading-text">جاري التحميل...</p>
     </div>
   </main>
 
   <footer class="zone-footer">
     Designed &amp; Developed by <strong>Techno Science</strong> © 2027
   </footer>
+
+  <!-- ناف بار الأدمن الطائر -->
+  <nav class="floating-nav admin-nav" aria-label="تنقل الإدارة">
+    <a href="dashboard.html">الرئيسية</a>
+    <a href="orders-manager.html" class="active">الطلبات</a>
+    <a href="products.html">المنتجات</a>
+    <a href="offer.html">العروض</a>
+    <a href="reports.html">التقارير</a>
+  </nav>
 
   <script src="../js/config.js"></script>
   <script src="../js/orders-manager.js"></script>

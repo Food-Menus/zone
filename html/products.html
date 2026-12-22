@@ -9,19 +9,13 @@
   <link rel="stylesheet" href="../css/products.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand-group">
         <div class="zone-brand">ZONE</div>
         <h1>إدارة المنتجات</h1>
-        <span class="subtitle">أضف وعدّل أصناف المنيو بسهولة</span>
+        <span class="subtitle">إضافة وتعديل أصناف قائمة الطعام</span>
       </div>
-      <nav class="header-actions">
-        <a href="dashboard.html" class="back-link">الداشبورد</a>
-        <a href="orders-manager.html" class="back-link">الطلبات</a>
-        <a href="offer.html" class="back-link">العروض</a>
-        <a href="menu.html" class="back-link">المنيو</a>
-      </nav>
     </div>
   </header>
 
@@ -35,7 +29,7 @@
       <form id="product-form">
         <div class="grid-3">
           <div class="field">
-            <label for="product-id">رقم المنتج (تلقائي)</label>
+            <label for="product-id">رقم المنتج</label>
             <input type="text" id="product-id" readonly>
           </div>
           <div class="field">
@@ -51,11 +45,11 @@
         <div class="grid-2">
           <div class="field">
             <label for="product-description">وصف المنتج (اختياري)</label>
-            <textarea id="product-description" rows="2" placeholder="وصف مختصر للمنتج..."></textarea>
+            <textarea id="product-description" rows="2" placeholder="وصف مختصر للمنتج"></textarea>
           </div>
           <div class="field">
             <label for="product-ingredients">مكونات المنتج</label>
-            <textarea id="product-ingredients" rows="2" placeholder="اكتب المكونات..."></textarea>
+            <textarea id="product-ingredients" rows="2" placeholder="اكتب المكونات"></textarea>
           </div>
         </div>
 
@@ -86,7 +80,7 @@
           </div>
         </div>
 
-        <div class="actions">
+        <div class="actions" style="display:flex; gap:10px; margin-top:16px;">
           <button type="submit" id="submit-btn" class="btn btn-primary">حفظ المنتج</button>
           <button type="button" id="cancel-edit-btn" class="btn btn-secondary" hidden>إلغاء التعديل</button>
         </div>
@@ -96,13 +90,13 @@
     </section>
 
     <section class="card" id="table-section">
-      <div class="table-header">
+      <div class="card-header">
         <div>
           <h2>المنتجات المحفوظة</h2>
           <span id="results-count" class="subtitle">0 منتج</span>
         </div>
-        <div class="search-box">
-          <input type="search" id="search-input" autocomplete="off" placeholder="ابحث بالاسم، الرقم، السعر، المكونات...">
+        <div class="search-box" style="display:flex; gap:8px;">
+          <input type="search" id="search-input" autocomplete="off" placeholder="ابحث بالاسم أو الرقم أو السعر">
           <button type="button" id="clear-search-btn" class="btn btn-secondary" hidden>مسح</button>
         </div>
       </div>
@@ -119,7 +113,7 @@
             </tr>
           </thead>
           <tbody id="products-tbody">
-            <tr><td colspan="5">جاري التحميل...</td></tr>
+            <tr><td colspan="5" style="text-align:center;">جاري التحميل...</td></tr>
           </tbody>
         </table>
       </div>
@@ -131,7 +125,7 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
         <h3 id="modal-title">صور المنتج</h3>
-        <button type="button" id="close-modal-btn" class="icon-btn" aria-label="إغلاق">✕</button>
+        <button type="button" id="close-modal-btn" class="icon-btn" aria-label="إغلاق">×</button>
       </div>
       <div class="modal-body" id="modal-images-grid"></div>
     </div>
@@ -140,6 +134,15 @@
   <footer class="zone-footer">
     Designed &amp; Developed by <strong>Techno Science</strong> © 2027
   </footer>
+
+  <!-- ناف بار الأدمن الطائر -->
+  <nav class="floating-nav admin-nav" aria-label="تنقل الإدارة">
+    <a href="dashboard.html">الرئيسية</a>
+    <a href="orders-manager.html">الطلبات</a>
+    <a href="products.html" class="active">المنتجات</a>
+    <a href="offer.html">العروض</a>
+    <a href="reports.html">التقارير</a>
+  </nav>
 
   <script src="../js/products.js"></script>
 </body>

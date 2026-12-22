@@ -3,76 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المنيو | ZONE</title>
+  <title>قائمة الطعام | ZONE</title>
   <link rel="stylesheet" href="../css/zone-theme.css" />
   <link rel="stylesheet" href="../css/menu.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-content">
-      <div class="zone-brand">ZONE</div>
-      <h1>قائمة الطعام والعروض</h1>
-      <nav class="header-actions">
-        <a href="follw-order.html" class="manager-link">تتبع طلبك</a>
-        <a href="order.html" class="manager-link">السلة</a>
-        <a href="login.html" class="manager-link">دخول الإدارة</a>
-      </nav>
+      <div class="brand-group">
+        <div class="zone-brand">ZONE</div>
+        <h1>قائمة الطعام والعروض</h1>
+      </div>
+      <span class="subtitle">اختر وجبتك المفضلة وأضفها إلى السلة</span>
     </div>
   </header>
 
   <main class="container">
-    <section class="search-section">
-      <div class="search-box">
-        <input type="text" id="search-input" placeholder="ابحث عن منتج أو عرض..." autocomplete="off" />
-        <button id="clear-search" class="clear-search-btn" title="مسح البحث" style="display: none;">✕</button>
+    <section class="search-section card">
+      <div class="search-box" style="display:flex; gap:10px; align-items:center;">
+        <input type="text" id="search-input" placeholder="ابحث عن وجبة أو عرض..." autocomplete="off" />
+        <button id="clear-search" class="btn btn-secondary" title="مسح البحث" style="display: none;">مسح</button>
       </div>
-      <div id="search-results-container" class="search-results-container" style="display: none;">
-        <h3 class="section-subtitle">نتائج البحث</h3>
+      <div id="search-results-container" class="search-results-container" style="display: none; margin-top: 16px;">
+        <h3 class="section-subtitle" style="margin-bottom: 12px;">نتائج البحث</h3>
         <div id="search-results-grid" class="search-results-grid"></div>
       </div>
     </section>
 
-    <section id="offers-section" class="offers-section">
-      <div class="section-header-row">
-        <h2 class="section-title">🔥 العروض المميزة</h2>
+    <section id="offers-section" class="offers-section" style="margin-bottom: 28px;">
+      <div class="section-header-row" style="margin-bottom: 12px;">
+        <h2 class="section-title">العروض الحالية</h2>
       </div>
       <div class="offers-slider-wrapper" id="offers-slider-wrapper">
-        <button class="slider-btn prev-btn" id="offers-prev" aria-label="العرض السابق">❮</button>
+        <button class="btn btn-secondary slider-btn prev-btn" id="offers-prev" aria-label="العرض السابق">السابق</button>
         <div class="offers-track" id="offers-track">
-          <p class="loading-text">جاري تحميل العروض...</p>
+          <p class="loading-text">جاري التحميل...</p>
         </div>
-        <button class="slider-btn next-btn" id="offers-next" aria-label="العرض التالي">❯</button>
+        <button class="btn btn-secondary slider-btn next-btn" id="offers-next" aria-label="العرض التالي">التالي</button>
       </div>
       <div class="slider-dots" id="offers-dots"></div>
     </section>
 
-    <section class="filter-section">
-      <span class="filter-label">تصفية:</span>
-      <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all">الكل</button>
-        <button class="filter-btn" data-filter="products">منتجات فقط</button>
-        <button class="filter-btn" data-filter="offers">عروض فقط</button>
+    <section class="filter-section" style="margin-bottom: 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <span class="subtitle" style="font-weight: 700;">عرض:</span>
+      <div class="filter-buttons" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-secondary filter-btn active" data-filter="all">الكل</button>
+        <button class="btn btn-secondary filter-btn" data-filter="products">الوجبات</button>
+        <button class="btn btn-secondary filter-btn" data-filter="offers">العروض</button>
       </div>
     </section>
 
     <section id="catalog-section" class="catalog-section">
-      <h2 class="section-title" id="catalog-title">المنتجات</h2>
+      <h2 class="section-title" id="catalog-title" style="margin-bottom: 16px;">قائمة الوجبات</h2>
       <div id="products-grid" class="products-grid">
-        <p class="loading-text">جاري تحميل المنتجات...</p>
+        <p class="loading-text">جاري التحميل...</p>
       </div>
       <div id="pagination-container" class="pagination-container"></div>
     </section>
   </main>
 
-  <a href="order.html" class="floating-cart" id="floating-cart" title="إتمام الطلب">
-    <span class="cart-icon">🛒</span>
-    <span class="cart-count" id="cart-count">0</span>
-    <span class="cart-label">إتمام الطلب</span>
-  </a>
-
   <footer class="zone-footer">
     Designed &amp; Developed by <strong>Techno Science</strong> © 2027
   </footer>
+
+  <!-- ناف بار العميل الطائر -->
+  <nav class="floating-nav" aria-label="التنقل الرئيسي">
+    <a href="menu.html" class="active">المنيو</a>
+    <a href="order.html">السلة (<span id="cart-count">0</span>)</a>
+    <a href="follw-order.html">تتبع الطلب</a>
+    <a href="login.html">الإدارة</a>
+  </nav>
 
   <script src="../js/config.js"></script>
   <script src="../js/menu.js"></script>

@@ -3,34 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تابع الأوردر | ZONE</title>
+  <title>تتبع الطلب | ZONE</title>
   <link rel="stylesheet" href="../css/zone-theme.css">
   <link rel="stylesheet" href="../css/follw-order.css">
 </head>
 <body>
-  <div class="bg-glow"></div>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand-group">
+        <div class="zone-brand">ZONE</div>
+        <h1>متابعة حالة الطلب</h1>
+      </div>
+    </div>
+  </header>
 
   <main class="container">
-    <header class="header">
-      <div class="zone-brand">ZONE</div>
-      <h1>تابع الأوردر</h1>
-      <p>أدخل رقم هاتفك لمعرفة حالة طلباتك لحظة بلحظة</p>
-      <nav class="header-actions" style="margin-top: 1rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-        <a href="menu.html" class="btn btn-secondary">المنيو</a>
-        <a href="order.html" class="btn btn-secondary">سلة الطلبات</a>
-      </nav>
-    </header>
-
-    <section class="search-card glass">
+    <section class="search-card">
+      <p class="subtitle" style="margin-bottom: 12px;">أدخل رقم الهاتف المسجل به الطلب لعرض حالته الحالية.</p>
       <form id="trackForm" class="track-form">
-        <div class="input-group">
-          <input type="tel" id="phoneInput" placeholder="أدخل رقم الموبايل (مثال: 01147182463)" required autocomplete="tel">
-          <button type="submit" id="searchBtn" class="btn-primary">تتبع الطلب</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input type="tel" id="phoneInput" placeholder="رقم الهاتف (01xxxxxxxxx)" required autocomplete="tel" style="flex:1; min-width:220px;">
+          <button type="submit" id="searchBtn" class="btn-primary">بحث عن الطلب</button>
         </div>
       </form>
-      <div id="syncStatus" class="sync-status hidden">
-        <span class="pulse-dot"></span>
-        <span>تحديث تلقائي كل 15 ثانية</span>
+      <div id="syncStatus" class="sync-status hidden" style="margin-top:12px; font-size:0.85rem; color:var(--text-secondary);">
+        <span>يتم تحديث الحالة تلقائياً كل 15 ثانية</span>
         <span id="lastUpdated"></span>
       </div>
     </section>
@@ -38,27 +35,34 @@
     <div id="messageBox" class="message-box hidden"></div>
     <section id="ordersContainer" class="orders-container"></section>
 
-    <section class="support-card glass">
-      <h3>هل تريد إلغاء الأوردر أو يوجد مشكلة؟</h3>
-      <p class="policy-note">
-        يمكنك إلغاء الطلب في مرحلة <strong>ما قبل التحضير فقط</strong> عن طريق الاتصال بنا فوراً.
-        في حال وصل الأوردر لمرحلة <strong>التحضير أو التوصيل</strong> لا يمكن إلغاؤه أو إرجاعه.
+    <section class="support-card">
+      <h3 style="margin-bottom:8px;">الدعم وإلغاء الطلبات</h3>
+      <p class="subtitle" style="margin-bottom:16px;">
+        يسمح بإلغاء الطلب قبل بدء مرحلة التحضير فقط عن طريق التواصل المباشر. لا يمكن إلغاء الطلب أثناء التحضير أو التوصيل.
       </p>
-      <div class="support-actions">
+      <div class="support-actions" style="display:flex; gap:10px; flex-wrap:wrap;">
         <button id="copyPhoneBtn" class="btn btn-secondary" type="button">
           نسخ الرقم: <span id="storePhoneDisplay">0103537048</span>
         </button>
-        <a id="whatsappBtn" href="https://wa.me/20103537048?text=مرحباً،%20أريد%20الاستفسار%20عن%20الأوردر%20الخاص%20بي" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-          تواصل عبر واتساب
+        <a id="whatsappBtn" href="https://wa.me/20103537048" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          التواصل عبر واتساب
         </a>
       </div>
-      <div id="copyToast" class="copy-toast hidden">تم نسخ رقم الهاتف بنجاح</div>
+      <div id="copyToast" class="copy-toast hidden" style="margin-top:10px; color:var(--success); font-weight:600;">تم نسخ الرقم.</div>
     </section>
   </main>
 
   <footer class="zone-footer">
     Designed &amp; Developed by <strong>Techno Science</strong> © 2027
   </footer>
+
+  <!-- ناف بار العميل الطائر -->
+  <nav class="floating-nav" aria-label="التنقل الرئيسي">
+    <a href="menu.html">المنيو</a>
+    <a href="order.html">السلة</a>
+    <a href="follw-order.html" class="active">تتبع الطلب</a>
+    <a href="login.html">الإدارة</a>
+  </nav>
 
   <script src="../js/follw-order.js"></script>
 </body>
