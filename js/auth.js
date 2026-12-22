@@ -32,10 +32,16 @@ loginForm.addEventListener("submit", async (e) => {
     });
 
     if (!response.ok) {
-      throw new Error("HTTP_ERROR");
+      throw new Error(`HTTP_${response.status}`);
     }
 
-    const data = await response.json();
+    const rawText = await response.text();
+    let data;
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      throw new Error("INVALID_JSON");
+    }
 
     if (!data.ok || !data.token) {
       errorMsg.textContent = "بيانات الدخول غير صحيحة أو الحساب غير مفعل.";
@@ -52,12 +58,14 @@ loginForm.addEventListener("submit", async (e) => {
       })
     );
 
-    const targetPage =
-      data.role === "admin" ? "../html/login.html" : "../html/orders-manager.html";
-    window.location.replace(targetPage);
+    // ينقل لصفحة إدارة الطلبات مباشرة
+    window.location.replace("../html/orders-manager.html");
   } catch (err) {
-    errorMsg.textContent = "تعذر الاتصال بخادم التحقق، حاول مرة أخرى.";
-    console.error(err);
+    console.error("Login error:", err);
+    errorMsg.textContent =
+      err.message === "INVALID_JSON"
+        ? "رد Apps Script مش JSON (تأكد أن النشر Anyone)."
+        : "تعذر الاتصال بخادم التحقق، حاول مرة أخرى.";
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = "دخول";
