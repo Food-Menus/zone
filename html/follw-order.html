@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تابع الأوردر</title>
+  <link rel="stylesheet" href="../css/follw-order.css">
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <main class="container">
+    <header class="header">
+      <h1>تابع الأوردر</h1>
+      <p>أدخل رقم هاتفك لمعرفة حالة طلباتك لحظة بلحظة</p>
+    </header>
+
+    <!-- نموذج إدخال رقم الهاتف -->
+    <section class="search-card glass">
+      <form id="trackForm" class="track-form">
+        <div class="input-group">
+          <input 
+            type="tel" 
+            id="phoneInput" 
+            placeholder="أدخل رقم الموبايل (مثال: 01147182463)" 
+            required 
+            autocomplete="tel"
+          >
+          <button type="submit" id="searchBtn" class="btn-primary">تتبع الطلب</button>
+        </div>
+      </form>
+      <div id="syncStatus" class="sync-status hidden">
+        <span class="pulse-dot"></span>
+        <span>تحديث تلقائي كل 15 ثانية</span>
+        <span id="lastUpdated"></span>
+      </div>
+    </section>
+
+    <!-- رسائل الحالة (تحميل / خطأ / لا يوجد طلبات) -->
+    <div id="messageBox" class="message-box hidden"></div>
+
+    <!-- عرض الطلبات -->
+    <section id="ordersContainer" class="orders-container"></section>
+
+    <!-- تنبيه الإلغاء والتواصل -->
+    <section class="support-card glass">
+      <h3>هل تريد إلغاء الأوردر أو يوجد مشكلة؟</h3>
+      <p class="policy-note">
+        يمكنك إلغاء الطلب في مرحلة <strong>ما قبل التحضير فقط</strong> عن طريق الاتصال بنا فوراً. 
+        في حال وصل الأوردر لمرحلة <strong>التحضير أو التوصيل</strong> لا يمكن إلغاؤه أو إرجاعه.
+      </p>
+      <div class="support-actions">
+        <button id="copyPhoneBtn" class="btn-secondary" type="button">
+          نسخ الرقم: <span id="storePhoneDisplay">0103537048</span>
+        </button>
+        <a 
+          id="whatsappBtn" 
+          href="https://wa.me/20103537048?text=مرحباً،%20أريد%20الاستفسار%20عن%20الأوردر%20الخاص%20بي" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="btn-whatsapp"
+        >
+          تواصل عبر واتساب
+        </a>
+      </div>
+      <div id="copyToast" class="copy-toast hidden">تم نسخ رقم الهاتف بنجاح</div>
+    </section>
+  </main>
+
+  <script src="../js/taba-order.js"></script>
+</body>
+</html>
