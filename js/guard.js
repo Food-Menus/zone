@@ -1,29 +1,41 @@
 (async function () {
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwMgbCRV8ejHE-v0rBPqVyMtFQcEaI_i_ITqpbU84uDzk-dPS04SJgMqQgfzTl0Px4/exec";
   const LOGIN_PATH = "../html/auth.html";
-  const requiredRole = (document.currentScript?.dataset?.role || "admin").toLowerCase();
+  const requiredRole = (document.currentScript?.dataset?.role || "").toLowerCase().trim();
 
-  // إخفاء الصفحة بالكامل فوراً قبل الرسم
-  document.documentElement.style.visibility = "hidden";
-
-  function kickOut() {
-    sessionStorage.removeItem("auth_session");
-    window.location.replace(LOGIN_PATH);
+  // لو الصفحة الحالية هي صفحة الدخول، متشغلش الحارس
+  const fileName = window.location.pathname.split("/").pop().toLowerCase();
+  if (fileName === "auth.html" || fileName === "login.html") {
+    return;
   }
 
-  window.logoutUser = kickOut;
+  document.documentElement.style.visibility = "hidden";
+
+  function kickOut(reason) {
+    console.warn("GUARD KICKOUT:", reason);
+    sessionStorage.removeItem("auth_session");
+    if (fileName !== "auth.html") {
+      window.location.replace(LOGIN_PATH);
+    } else {
+      document.documentElement.style.visibility = "visible";
+    }
+  }
+
+  window.logoutUser = () => kickOut("manual_logout");
 
   let session = null;
   try {
     session = JSON.parse(sessionStorage.getItem("auth_session") || "null");
   } catch {
-    kickOut();
-    return;
+    return kickOut("invalid_session_json");
   }
 
-  if (!session || !session.token || !session.exp || Date.now() > Number(session.exp)) {
-    kickOut();
-    return;
+  if (!session || !session.token || !session.exp) {
+    return kickOut("missing_token_or_exp");
+  }
+
+  if (Date.now() > Number(session.exp)) {
+    return kickOut("token_expired");
   }
 
   try {
@@ -37,16 +49,18 @@
     });
 
     if (!response.ok) {
-      kickOut();
-      return;
+      return kickOut("http_" + response.status);
     }
 
     const data = await response.json();
-    const userRole = String(data.role || "").toLowerCase();
+    const userRole = String(data.role || "").toLowerCase().trim();
 
-    if (!data.ok || userRole !== requiredRole) {
-      kickOut();
-      return;
+    if (!data.ok) {
+      return kickOut("verify_failed: " + (data.error || "no_ok"));
+    }
+
+    if (requiredRole && userRole !== requiredRole) {
+      return kickOut(`role_mismatch: got=${userRole}, expected=${requiredRole}`);
     }
 
     sessionStorage.setItem(
@@ -60,7 +74,7 @@
     );
 
     document.documentElement.style.visibility = "visible";
-  } catch {
-    kickOut();
+  } catch (err) {
+    return kickOut("fetch_error: " + err.message);
   }
 })();
