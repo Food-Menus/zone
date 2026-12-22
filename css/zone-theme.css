@@ -28,7 +28,7 @@
   --zone-gold-2: #f3c97a;
   --zone-silver: #d9dde3;
 
-  /* Semantic (compat with old JS/CSS) */
+  /* Semantic */
   --zone-accent: var(--zone-flame);
   --zone-accent-dark: var(--zone-flame-2);
   --zone-accent-warm: var(--zone-gold);
