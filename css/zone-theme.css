@@ -5,47 +5,46 @@
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
 :root {
-  /* Backgrounds - High-contrast charcoal + punchy mustard/amber split */
-  --zone-bg: #0b0c0e;
-  --zone-bg-2: #f4b400;
-  --zone-bg-elevated: #141619;
-  --zone-surface: rgba(18, 20, 24, 0.94);
-  --zone-surface-2: rgba(244, 180, 0, 0.14);
-  --zone-surface-strong: rgba(8, 9, 11, 0.98);
+  /* Backgrounds - Crisp bone/ice white split against bold crimson */
+  --zone-bg: #f6f4ef;
+  --zone-bg-2: #d90429;
+  --zone-bg-elevated: #ffffff;
+  --zone-surface: rgba(255, 255, 255, 0.96);
+  --zone-surface-2: rgba(217, 4, 41, 0.08);
+  --zone-surface-strong: #111111;
 
-  /* Borders - Sharp contrast & hot chili glow */
-  --zone-border: rgba(244, 180, 0, 0.48);
-  --zone-border-glow: rgba(255, 42, 31, 0.85);
+  /* Borders - Razor-sharp contrast */
+  --zone-border: rgba(17, 17, 17, 0.24);
+  --zone-border-glow: rgba(255, 30, 45, 0.88);
 
   /* Text */
-  --zone-text: #ffffff;
-  --zone-muted: #c8cdd5;
+  --zone-text: #111111;
+  --zone-muted: #4b5563;
 
-  /* Brand colors - Chili Red x Electric Mustard */
-  --zone-flame: #ff2a1f;
-  --zone-flame-2: #b91c1c;
-  --zone-gold: #f4b400;
-  --zone-gold-2: #ffe600;
-  --zone-silver: #e5e7eb;
+  /* Brand colors - Crimson Fire x Stark Charcoal/White */
+  --zone-flame: #ff1e2d;
+  --zone-flame-2: #9e0019;
+  --zone-gold: #d90429;
+  --zone-gold-2: #ff4d5a;
+  --zone-silver: #111111;
 
   /* Semantic */
   --zone-accent: var(--zone-flame);
   --zone-accent-dark: var(--zone-flame-2);
   --zone-accent-warm: var(--zone-gold-2);
-  --zone-success: #16a34a;
-  --zone-danger: #ff2a1f;
+  --zone-success: #15803d;
+  --zone-danger: #b91c1c;
 
   /* Radii */
   --zone-radius: 20px;
   --zone-radius-sm: 12px;
 
   /* Shadows */
-  --zone-shadow: 0 18px 45px rgba(0, 0, 0, 0.72);
-  --zone-glow: 0 0 42px rgba(255, 42, 31, 0.28);
+  --zone-shadow: 0 18px 45px rgba(17, 17, 17, 0.16);
+  --zone-glow: 0 0 38px rgba(255, 30, 45, 0.26);
 
   --zone-font: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
 }
-
 * { box-sizing: border-box; }
 
 html, body {
