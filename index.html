@@ -3,263 +3,258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0a0807" />
+  <meta name="theme-color" content="#14161a" />
   <title>ZONE | المشويات والبروست</title>
   <link rel="stylesheet" href="css/zone-theme.css" />
   <style>
-    /* ===== Index-specific ===== */
-    .hero {
-      position: relative;
-      padding: clamp(26px, 6vw, 60px) 0 20px;
-      text-align: center;
-    }
-    .hero-logo {
-      font-family: 'Cairo', sans-serif;
-      font-weight: 900;
-      font-size: clamp(2.6rem, 9vw, 5.2rem);
-      letter-spacing: 4px;
-      background: linear-gradient(180deg, #ffffff 0%, #cfd6de 45%, #8a94a0 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: 0 8px 30px rgba(0,0,0,0.6);
-      line-height: 1;
-      margin: 0;
-    }
-    .hero-flame {
-      font-size: clamp(1.6rem, 5vw, 2.6rem);
-      margin-bottom: 6px;
-      filter: drop-shadow(0 0 18px rgba(255,106,26,0.9));
-    }
-    .hero-sub {
-      margin-top: 10px;
-      font-size: clamp(1rem, 2.6vw, 1.35rem);
-      font-weight: 800;
-      color: var(--zone-gold-2);
-      letter-spacing: 1px;
-    }
-    .hero-desc {
-      max-width: 620px;
-      margin: 14px auto 0;
-      color: var(--zone-muted);
-      font-size: 0.95rem;
-      line-height: 1.9;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      margin-top: 26px;
-    }
-    .hero-btn {
-      min-height: 52px;
-      padding: 0 30px;
-      font-size: 1rem;
-      border-radius: 14px;
-    }
-    .hero-btn.primary {
-      background: linear-gradient(135deg, var(--zone-flame-2), var(--zone-flame));
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 14px 34px rgba(230,57,31,0.42);
-    }
-    .hero-btn.primary:hover { transform: translateY(-3px); }
-    .hero-btn.ghost {
-      background: rgba(212,160,74,0.10);
-      border-color: rgba(212,160,74,0.4);
-      color: var(--zone-gold-2);
-    }
-    .hero-btn.ghost:hover { border-color: var(--zone-flame); color: #fff; }
-
-    /* Features strip */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 14px;
-      margin: 34px 0 8px;
-    }
-    .feature {
-      background: var(--zone-surface);
-      border: 1px solid var(--zone-border);
-      border-radius: var(--zone-radius-sm);
-      padding: 18px 14px;
-      text-align: center;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .feature:hover { transform: translateY(-4px); border-color: var(--zone-border-glow); }
-    .feature .ico { font-size: 1.7rem; display: block; margin-bottom: 8px; }
-    .feature strong { display: block; color: var(--zone-gold-2); font-size: 0.95rem; margin-bottom: 4px; }
-    .feature span { color: var(--zone-muted); font-size: 0.8rem; }
-
-    /* Sections */
-    .section-title {
+    /* Splash Welcome Overlay (GPU-only animation, zero lag) */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: var(--footer-bg);
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: clamp(1.15rem, 3vw, 1.5rem);
-      font-weight: 800;
-      color: var(--zone-text);
-      margin: 34px 0 16px;
-    }
-    .section-title::before {
-      content: "";
-      width: 6px;
-      height: 26px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, var(--zone-gold-2), var(--zone-flame));
-      box-shadow: 0 0 14px rgba(255,106,26,0.6);
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .portal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+    .splash-overlay.is-leaving {
+      opacity: 0;
+      transform: translateY(-18px);
+      pointer-events: none;
     }
-    .portal-card {
-      position: relative;
+
+    .splash-box {
+      max-width: 520px;
+      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 20px;
-      border-radius: var(--zone-radius);
-      background: linear-gradient(160deg, var(--zone-surface), var(--zone-surface-2));
-      border: 1px solid var(--zone-border);
-      text-decoration: none;
-      color: var(--zone-text);
-      box-shadow: var(--zone-shadow);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      min-height: 120px;
-      overflow: hidden;
+      align-items: center;
+      gap: 14px;
     }
-    .portal-card::after {
-      content: "";
-      position: absolute;
-      inset: auto -30% -60% auto;
-      width: 160px;
-      height: 160px;
-      background: radial-gradient(circle, rgba(255,106,26,0.18), transparent 70%);
+
+    .splash-rule {
+      width: 72px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: var(--radius-pill);
+      transform: scaleX(0);
+      animation: splashLine 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .splash-brand {
+      font-size: clamp(2.6rem, 9vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+      line-height: 1;
       opacity: 0;
-      transition: opacity 0.25s;
-    }
-    .portal-card:hover:not(.is-disabled) {
-      transform: translateY(-4px);
-      border-color: var(--zone-border-glow);
-      box-shadow: 0 20px 44px rgba(0,0,0,0.6), 0 0 26px rgba(255,106,26,0.18);
-    }
-    .portal-card:hover:not(.is-disabled)::after { opacity: 1; }
-    .portal-card .p-ico { font-size: 1.4rem; }
-    .portal-card strong { font-size: 1.05rem; color: var(--zone-gold-2); }
-    .portal-card span { font-size: 0.86rem; color: var(--zone-muted); line-height: 1.7; }
-    .portal-card.is-disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      border-style: dashed;
+      transform: translateY(14px);
+      animation: splashRise 0.6s ease 0.1s forwards;
     }
 
-    .session-pill {
-      font-size: 0.82rem;
-      color: #86efac;
-      background: rgba(34,197,94,0.12);
-      border: 1px solid rgba(34,197,94,0.35);
-      padding: 7px 14px;
-      border-radius: 999px;
-      display: none;
+    .splash-welcome {
+      font-size: clamp(1.15rem, 3.2vw, 1.55rem);
       font-weight: 700;
+      color: var(--accent);
+      opacity: 0;
+      transform: translateY(12px);
+      animation: splashRise 0.6s ease 0.24s forwards;
     }
 
-    @media (max-width: 520px) {
-      .hero-actions { flex-direction: column; }
-      .hero-btn { width: 100%; }
-      .portal-card { min-height: auto; padding: 16px; }
+    .splash-caption {
+      font-size: 0.95rem;
+      color: var(--nav-link);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: splashRise 0.6s ease 0.38s forwards;
+    }
+
+    .splash-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+      opacity: 0;
+      animation: splashRise 0.5s ease 0.5s forwards;
+    }
+
+    @keyframes splashLine {
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes splashRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Main Landing Layout */
+    .welcome-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 16px 0 36px;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: clamp(28px, 6vw, 52px) clamp(20px, 5vw, 44px);
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .welcome-eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(204, 85, 0, 0.25);
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+    }
+
+    .welcome-title {
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .welcome-text {
+      max-width: 520px;
+      margin: 0 auto 28px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .primary-cta {
+      min-height: 52px;
+      padding: 0 36px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+    }
+
+    .contact-strip {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .contact-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .phone-number {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.06em;
+      direction: ltr;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .copy-note {
+      min-height: 20px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .splash-overlay,
+      .splash-rule,
+      .splash-brand,
+      .splash-welcome,
+      .splash-caption,
+      .splash-actions {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-flame">🔥</div>
-      <h1 class="hero-logo">ZONE</h1>
-      <div class="hero-sub">مشويات &amp; بروست</div>
-      <p class="hero-desc">
-        أهلاً بك في عالم <strong>ZONE</strong> — أشهى المشويات على الفحم والبروست المقرمش،
-        بأفضل جودة وأرقى مذاق. اطلب الآن وتابع طلبك لحظة بلحظة.
+  <!-- شاشة الترحيب السريعة -->
+  <div id="welcomeSplash" class="splash-overlay" role="dialog" aria-label="ترحيب ZONE">
+    <div class="splash-box">
+      <div class="splash-rule"></div>
+      <div class="splash-brand">ZONE</div>
+      <div class="splash-welcome">أهلاً بك في ZONE</div>
+      <p class="splash-caption">مشويات على الفحم وبروست بمذاق ثابت</p>
+      <div class="splash-actions">
+        <button type="button" id="enterMenuBtn" class="btn btn-primary">دخول إلى المنيو</button>
+        <button type="button" id="soundToggleBtn" class="btn btn-secondary" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">تشغيل الصوت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي بنفس لون الفوتر -->
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand-group">
+        <div class="zone-brand">ZONE</div>
+        <h1>المشويات والبروست</h1>
+      </div>
+      <button type="button" id="replaySplashBtn" class="btn btn-secondary">إعادة الترحيب</button>
+    </div>
+  </header>
+
+  <main class="container welcome-main">
+    <section class="welcome-card">
+      <span class="welcome-eyebrow">أهلاً بك</span>
+      <h2 class="welcome-title">تجربة طعام تبدأ من هنا</h2>
+      <p class="welcome-text">
+        تصفح قائمة المشويات والبروست واختر طلبك بسهولة وسرعة.
       </p>
 
-      <div class="hero-actions">
-        <span id="sessionPill" class="session-pill"></span>
-        <a href="html/menu.html" class="btn hero-btn primary">🍽️ تصفح المنيو</a>
-        <a href="html/order.html" class="btn hero-btn ghost">🛒 إتمام الطلب</a>
-        <a href="html/login.html" id="loginLink" class="btn hero-btn ghost">🔐 دخول الإدارة</a>
-        <button type="button" id="logoutHomeBtn" class="btn hero-btn ghost" style="display:none; color:#fecaca; border-color:rgba(239,68,68,0.45);">تسجيل الخروج</button>
-      </div>
+      <a href="html/menu.html" class="btn btn-primary primary-cta">تصفح المنتجات</a>
 
-      <div class="features">
-        <div class="feature"><span class="ico">🔥</span><strong>مشويات فحم</strong><span>طعم أصيل ومذاق لا يقاوم</span></div>
-        <div class="feature"><span class="ico">🍗</span><strong>بروست مقرمش</strong><span>مقرمش من بره وطري من جوه</span></div>
-        <div class="feature"><span class="ico">🛵</span><strong>توصيل سريع</strong><span>نجهز طلبك على طول الطريق</span></div>
-        <div class="feature"><span class="ico">📱</span><strong>تتبع مباشر</strong><span>اعرف حالة طلبك لحظة بلحظة</span></div>
-      </div>
-    </section>
-
-    <!-- Customer Area -->
-    <h2 class="section-title">واجهة العملاء</h2>
-    <section class="portal-grid">
-      <a href="html/menu.html" class="portal-card">
-        <span class="p-ico">🍽️</span>
-        <strong>المنيو والعروض</strong>
-        <span>استعرض أصناف المنيو والعروض المميزة وأضف للسلة.</span>
-      </a>
-      <a href="html/order.html" class="portal-card">
-        <span class="p-ico">🛒</span>
-        <strong>سلة وإتمام الطلب</strong>
-        <span>راجع طلبك وأرسله عبر الموقع أو واتساب بسهولة.</span>
-      </a>
-      <a href="html/follw-order.html" class="portal-card">
-        <span class="p-ico">📦</span>
-        <strong>تتبع الأوردر</strong>
-        <span>تابع حالة طلبك لحظة بلحظة برقم الهاتف.</span>
-      </a>
-    </section>
-
-    <!-- Admin Area -->
-    <h2 class="section-title">الإدارة والمتابعة</h2>
-    <section class="portal-grid">
-      <a href="html/dashboard.html" class="portal-card">
-        <span class="p-ico">📊</span>
-        <strong>الداشبورد</strong>
-        <span>المركز الرئيسي لإدارة المتجر.</span>
-      </a>
-      <a href="html/orders-manager.html" class="portal-card">
-        <span class="p-ico">🧾</span>
-        <strong>إدارة الطلبات</strong>
-        <span>تحديث مراحل التحضير والتوصيل.</span>
-      </a>
-      <a href="html/products.html" class="portal-card">
-        <span class="p-ico">🍔</span>
-        <strong>إدارة المنتجات</strong>
-        <span>إضافة وتعديل وحذف الأصناف.</span>
-      </a>
-      <a href="html/offer.html" class="portal-card">
-        <span class="p-ico">🏷️</span>
-        <strong>إدارة العروض</strong>
-        <span>إنشاء وتعديل العروض والخصومات.</span>
-      </a>
-      <a href="html/auth.html" class="portal-card">
-        <span class="p-ico">🔐</span>
-        <strong>صلاحيات الأدمن</strong>
-        <span>صفحة التحقق الخاصة بالأدمن.</span>
-      </a>
-      <div class="portal-card is-disabled" aria-disabled="true">
-        <span class="p-ico">📂</span>
-        <strong>الأقسام (قريباً)</strong>
-        <span>غير مفعّلة حالياً.</span>
-      </div>
-      <div class="portal-card is-disabled" aria-disabled="true">
-        <span class="p-ico">⚙️</span>
-        <strong>الإعدادات (قريباً)</strong>
-        <span>غير مفعّلة حالياً.</span>
+      <div class="contact-strip">
+        <span class="contact-label">الخط المباشر وواتساب</span>
+        <div class="phone-number" id="whatsappNumberText">0103537048</div>
+        <div class="contact-actions">
+          <button type="button" id="copyNumberBtn" class="btn btn-secondary">نسخ الرقم</button>
+          <a
+            href="https://wa.me/20103537048"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp"
+          >
+            تواصل معنا عبر واتساب
+          </a>
+        </div>
+        <div id="copyNote" class="copy-note" aria-live="polite"></div>
       </div>
     </section>
   </main>
@@ -268,27 +263,107 @@
     Designed &amp; Developed by <strong>Techno Science</strong> © 2027
   </footer>
 
-  <script src="js/config.js"></script>
+  <!-- ناف بار العميل الطائر -->
+  <nav class="floating-nav" aria-label="التنقل الرئيسي">
+    <a href="index.html" class="active">الرئيسية</a>
+    <a href="html/menu.html">المنيو</a>
+    <a href="html/order.html">السلة</a>
+    <a href="html/follw-order.html">تتبع الطلب</a>
+    <a href="html/login.html">الإدارة</a>
+  </nav>
+
   <script>
     (function () {
-      const key = (window.APP_CONFIG && window.APP_CONFIG.SESSION_STORAGE_KEY) || 'auth_session';
-      let session = null;
-      try { session = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch { session = null; }
+      const splash = document.getElementById('welcomeSplash');
+      const enterBtn = document.getElementById('enterMenuBtn');
+      const soundBtn = document.getElementById('soundToggleBtn');
+      const replayBtn = document.getElementById('replaySplashBtn');
+      const copyBtn = document.getElementById('copyNumberBtn');
+      const copyNote = document.getElementById('copyNote');
+      const phoneText = document.getElementById('whatsappNumberText').textContent.trim();
 
-      const pill = document.getElementById('sessionPill');
-      const loginLink = document.getElementById('loginLink');
-      const logoutBtn = document.getElementById('logoutHomeBtn');
+      let soundEnabled = false;
+      let autoHideTimer = null;
 
-      if (session && session.token && session.username) {
-        pill.textContent = `مسجل: ${session.username} (${session.role || 'user'})`;
-        pill.style.display = 'inline-flex';
-        loginLink.style.display = 'none';
-        logoutBtn.style.display = 'inline-flex';
+      function playWelcomeChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.09);
+
+            gain.gain.setValueAtTime(0.0001, now + i * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.09 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.35);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.09);
+            osc.stop(now + i * 0.09 + 0.38);
+          });
+        } catch (_) {}
       }
 
-      logoutBtn.addEventListener('click', () => {
-        sessionStorage.removeItem(key);
-        window.location.reload();
+      function dismissSplash(goToMenu) {
+        clearTimeout(autoHideTimer);
+        splash.classList.add('is-leaving');
+        setTimeout(() => {
+          splash.hidden = true;
+          if (goToMenu) {
+            window.location.href = 'html/menu.html';
+          }
+        }, 420);
+      }
+
+      soundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundBtn.textContent = soundEnabled ? 'إيقاف الصوت' : 'تشغيل الصوت';
+        if (soundEnabled) playWelcomeChime();
+      });
+
+      enterBtn.addEventListener('click', () => {
+        if (soundEnabled) playWelcomeChime();
+        dismissSplash(true);
+      });
+
+      replayBtn.addEventListener('click', () => {
+        splash.hidden = false;
+        void splash.offsetWidth;
+        splash.classList.remove('is-leaving');
+        if (soundEnabled) playWelcomeChime();
+        scheduleAutoHide();
+      });
+
+      function scheduleAutoHide() {
+        clearTimeout(autoHideTimer);
+        autoHideTimer = setTimeout(() => {
+          if (!splash.hidden) dismissSplash(false);
+        }, 3200);
+      }
+
+      scheduleAutoHide();
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(phoneText);
+          copyNote.textContent = 'تم نسخ الرقم.';
+        } catch (_) {
+          const temp = document.createElement('textarea');
+          temp.value = phoneText;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+          copyNote.textContent = 'تم نسخ الرقم.';
+        }
+        setTimeout(() => { copyNote.textContent = ''; }, 2200);
       });
     })();
   </script>
