@@ -435,7 +435,7 @@ tr:hover td {
    ========================================================= */
 .floating-nav {
   position: fixed;
-  bottom: 72px;
+  bottom: 62px;
   left: 50%;
   transform: translateX(-50%) translateY(0);
   z-index: 1000;
