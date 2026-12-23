@@ -134,40 +134,50 @@
 }
 
 
-/* شارة التوفير في العروض - متناسقة مع الثيم الفاتح */
+
+
+
+
+
+
+
+
+/* شارة التوفير: أرضية حمراء صريحة + نص أبيض + تملأ المساحة المتاحة */
 .offer-discount-tag {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill, 999px);
-  background: var(--danger-bg, #fff1f1);
-  color: var(--danger, #c92a2a);
-  border: 1px solid rgba(201, 42, 42, 0.28);
-  font-size: 0.78rem;
+  justify-content: center;
+  align-self: stretch;
+  width: 100%;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm, 8px);
+  background: var(--danger, #c92a2a);
+  color: #ffffff;
+  border: 1px solid rgba(153, 27, 27, 0.35);
+  font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.25;
-  white-space: nowrap;
+  letter-spacing: 0.01em;
+  text-align: center;
   font-variant-numeric: tabular-nums;
-  box-shadow: 0 1px 2px rgba(201, 42, 42, 0.08);
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  box-sizing: border-box;
+  transition: background-color 0.18s ease;
 }
 
-.offer-discount-tag::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  flex-shrink: 0;
+/* لو راكب على حافة علوية أو سفلية لكارت ومحتاج يملأ الحافة من غير فراغ */
+.offer-discount-tag--flush-top {
+  border-radius: var(--radius-md, 12px) var(--radius-md, 12px) 0 0;
 }
 
-/* لو الكارت عليه hover في المنيو */
+.offer-discount-tag--flush-bottom {
+  border-radius: 0 0 var(--radius-md, 12px) var(--radius-md, 12px);
+}
+
 .offer-card:hover .offer-discount-tag,
 .card:hover .offer-discount-tag {
-  background: #ffe3e3;
-  border-color: rgba(201, 42, 42, 0.45);
+  background: #a61e1e;
 }
+
 
 
 /* Offers Slider */
