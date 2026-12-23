@@ -151,7 +151,7 @@
   width: 100%;
   padding: 6px 12px;
   border-radius: var(--radius-sm, 8px);
-  background: var(--danger, #c92a2a);
+  background: var(--danger, #c40000);
   color: #ffffff;
   border: 1px solid rgba(153, 27, 27, 0.35);
   font-size: 0.82rem;
@@ -169,13 +169,10 @@
   border-radius: var(--radius-md, 12px) var(--radius-md, 12px) 0 0;
 }
 
-.offer-discount-tag--flush-bottom {
-  border-radius: 0 0 var(--radius-md, 12px) var(--radius-md, 12px);
-}
 
 .offer-card:hover .offer-discount-tag,
 .card:hover .offer-discount-tag {
-  background: #a61e1e;
+  background: #cf0000;
 }
 
 
