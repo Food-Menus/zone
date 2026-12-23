@@ -50,9 +50,7 @@
   --shadow-nav: 0 14px 36px rgba(15, 18, 24, 0.38);
 
   --nav-height: 76px;
-  --nav-bottom-offset: 72px;
-  --nav-extra-gap: 24px;
-  --nav-clearance: calc(var(--nav-bottom-offset) + var(--nav-height) + var(--nav-extra-gap));
+  --footer-buffer: 148px;
 }
 
 *, *::before, *::after {
@@ -64,7 +62,7 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--footer-bg);
-  scroll-padding-bottom: calc(var(--nav-clearance) + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: calc(var(--footer-buffer) + env(safe-area-inset-bottom, 0px));
 }
 
 body {
@@ -76,14 +74,15 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: clip;
-  padding-bottom: calc(var(--nav-clearance) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: 0;
   margin-bottom: 0;
   -webkit-font-smoothing: antialiased;
 }
 
 main,
 .page-content {
-  padding-bottom: 16px;
+  flex: 1 0 auto;
+  padding-bottom: 24px;
 }
 
 .container {
@@ -436,14 +435,13 @@ tr:hover td {
    ========================================================= */
 .floating-nav {
   position: fixed;
-  bottom: calc(var(--nav-bottom-offset) + env(safe-area-inset-bottom, 0px));
+  bottom: 72px;
   left: 50%;
   transform: translateX(-50%) translateY(0);
   z-index: 1000;
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: var(--nav-height);
   padding: 8px 12px;
   background: var(--nav-bg);
   border: 1px solid var(--footer-border);
@@ -500,10 +498,50 @@ tr:hover td {
 }
 
 /* =========================================================
-   FOOTER (5vh, Pinned to Bottom Edge, Zero Gap Below)
+   ABOVE-FOOTER CLEARANCE STRIP (Inside flow, above footer)
+   ========================================================= */
+.footer-clearance-zone {
+  margin-top: auto;
+  min-height: var(--footer-buffer);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px 0 28px;
+}
+
+.footer-clearance-card {
+  width: min(1100px, 92%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-right: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.footer-clearance-card strong {
+  color: var(--text-main);
+}
+
+.footer-clearance-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   FOOTER (Pinned to Bottom Edge, Zero Gap Below)
    ========================================================= */
 .zone-footer {
-  margin-top: auto;
+  margin-top: 0;
   margin-bottom: 0;
   flex-shrink: 0;
   width: 100%;
@@ -512,7 +550,7 @@ tr:hover td {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  padding: 12px 16px;
   font-size: 0.86rem;
   color: var(--footer-text);
   background: var(--footer-bg);
@@ -532,17 +570,19 @@ tr:hover td {
 
 @media (max-width: 600px) {
   :root {
-    --nav-height: 56px;
-    --nav-bottom-offset: 70px;
-    --nav-extra-gap: 20px;
+    --footer-buffer: 140px;
   }
   .floating-nav {
+    bottom: 70px;
     padding: 6px 8px;
     gap: 4px;
   }
   .floating-nav a {
     padding: 8px 13px;
     font-size: 0.82rem;
+  }
+  .footer-clearance-card {
+    padding: 12px 14px;
   }
 }
 
