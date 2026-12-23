@@ -142,20 +142,24 @@
 
 
 
-/* شارة التوفير: أرضية حمراء صريحة + نص أبيض + تملأ المساحة المتاحة */
+
+
+/* شارة التوفير: أحمر صريح + كيرف علوي فقط + ارتفاع أكبر */
 .offer-discount-tag {
   display: flex;
   align-items: center;
   justify-content: center;
   align-self: stretch;
   width: 100%;
-  padding: 6px 12px;
-  border-radius: var(--radius-sm, 8px);
-  background: var(--danger, #c40000);
+  min-height: 46px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md, 12px) var(--radius-md, 12px) 0 0;
+  background: #ff0000;
   color: #ffffff;
   border: 1px solid rgba(153, 27, 27, 0.35);
-  font-size: 0.82rem;
-  font-weight: 700;
+  border-bottom: none;
+  font-size: 0.95rem;
+  font-weight: 800;
   line-height: 1.25;
   letter-spacing: 0.01em;
   text-align: center;
@@ -164,16 +168,22 @@
   transition: background-color 0.18s ease;
 }
 
-/* لو راكب على حافة علوية أو سفلية لكارت ومحتاج يملأ الحافة من غير فراغ */
-.offer-discount-tag--flush-top {
-  border-radius: var(--radius-md, 12px) var(--radius-md, 12px) 0 0;
-}
-
-
 .offer-card:hover .offer-discount-tag,
 .card:hover .offer-discount-tag {
   background: #cf0000;
 }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
