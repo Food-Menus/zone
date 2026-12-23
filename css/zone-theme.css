@@ -50,6 +50,9 @@
   --shadow-nav: 0 14px 36px rgba(15, 18, 24, 0.38);
 
   --nav-height: 76px;
+  --nav-bottom-offset: 72px;
+  --nav-extra-gap: 24px;
+  --nav-clearance: calc(var(--nav-bottom-offset) + var(--nav-height) + var(--nav-extra-gap));
 }
 
 *, *::before, *::after {
@@ -61,6 +64,7 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--footer-bg);
+  scroll-padding-bottom: calc(var(--nav-clearance) + env(safe-area-inset-bottom, 0px));
 }
 
 body {
@@ -72,9 +76,14 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: clip;
-  padding-bottom: 0;
+  padding-bottom: calc(var(--nav-clearance) + env(safe-area-inset-bottom, 0px));
   margin-bottom: 0;
   -webkit-font-smoothing: antialiased;
+}
+
+main,
+.page-content {
+  padding-bottom: 16px;
 }
 
 .container {
@@ -427,13 +436,14 @@ tr:hover td {
    ========================================================= */
 .floating-nav {
   position: fixed;
-  bottom: 72px;
+  bottom: calc(var(--nav-bottom-offset) + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%) translateY(0);
   z-index: 1000;
   display: flex;
   align-items: center;
   gap: 6px;
+  min-height: var(--nav-height);
   padding: 8px 12px;
   background: var(--nav-bg);
   border: 1px solid var(--footer-border);
@@ -502,7 +512,7 @@ tr:hover td {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 12px 16px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
   font-size: 0.86rem;
   color: var(--footer-text);
   background: var(--footer-bg);
@@ -521,8 +531,12 @@ tr:hover td {
 }
 
 @media (max-width: 600px) {
+  :root {
+    --nav-height: 56px;
+    --nav-bottom-offset: 70px;
+    --nav-extra-gap: 20px;
+  }
   .floating-nav {
-    bottom: 70px;
     padding: 6px 8px;
     gap: 4px;
   }
