@@ -133,6 +133,43 @@
   background: var(--accent);
 }
 
+
+/* شارة التوفير في العروض - متناسقة مع الثيم الفاتح */
+.offer-discount-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--danger-bg, #fff1f1);
+  color: var(--danger, #c92a2a);
+  border: 1px solid rgba(201, 42, 42, 0.28);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 2px rgba(201, 42, 42, 0.08);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.offer-discount-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* لو الكارت عليه hover في المنيو */
+.offer-card:hover .offer-discount-tag,
+.card:hover .offer-discount-tag {
+  background: #ffe3e3;
+  border-color: rgba(201, 42, 42, 0.45);
+}
+
+
 /* Offers Slider */
 .offers-slider-wrapper {
   position: relative;
@@ -384,3 +421,10 @@
   .search-results-grid,
   .products-grid { grid-template-columns: 1fr; }
 }
+
+
+
+
+
+
+
