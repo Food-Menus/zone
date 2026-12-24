@@ -36,27 +36,35 @@
 
   <link rel="stylesheet" href="css/zone-theme.css" />
   <style>
-    /* Logo inside Floating Nav */
-    .floating-nav .nav-brand {
-      padding: 2px;
+    /* Logo inside Top Header */
+    .brand-group {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo-wrap {
       background: #ffffff;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      overflow: hidden;
+      border-radius: var(--radius-md);
+      padding: 4px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    .floating-nav .nav-brand:hover {
-      background: #ffffff;
-      box-shadow: 0 0 0 2px var(--accent);
+    .brand-logo {
+      display: block;
+      height: 54px;
+      width: auto;
+      object-fit: contain;
     }
 
-    .floating-nav .nav-logo {
-      display: block;
-      height: 36px;
-      width: auto;
-      max-width: 96px;
-      object-fit: contain;
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
     }
 
     /* Splash Welcome Overlay (GPU-only animation, zero lag) */
@@ -242,6 +250,12 @@
       color: var(--success);
     }
 
+    @media (max-width: 600px) {
+      .brand-logo {
+        height: 44px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .splash-overlay,
       .splash-rule,
@@ -274,8 +288,13 @@
   <header class="site-header">
     <div class="container header-content">
       <div class="brand-group">
-        <div class="zone-brand">ZONE</div>
-        <h1>المشويات والبروست</h1>
+        <a href="index.html" class="brand-logo-wrap" aria-label="ZONE">
+          <img src="/assets/zone-logo.png" alt="ZONE - كريب ومشويات وبروست" class="brand-logo" />
+        </a>
+        <div class="brand-titles">
+          <div class="zone-brand">ZONE</div>
+          <h1>المشويات والبروست</h1>
+        </div>
       </div>
       <button type="button" id="replaySplashBtn" class="btn btn-secondary">إعادة الترحيب</button>
     </div>
@@ -316,9 +335,6 @@
 
   <!-- ناف بار العميل الطائر -->
   <nav class="floating-nav" aria-label="التنقل الرئيسي">
-    <a href="index.html" class="nav-brand" aria-label="الرئيسية - ZONE">
-      <img src="/assets/zone-logo.png" alt="ZONE" class="nav-logo" />
-    </a>
     <a href="index.html" class="active">الرئيسية</a>
     <a href="pages/menu.html">المنيو</a>
     <a href="pages/order.html">السلة</a>
