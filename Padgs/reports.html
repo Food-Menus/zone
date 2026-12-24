@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التقارير والإحصائيات | ZONE Restaurant</title>
+  <link rel="stylesheet" href="../css/zone-theme.css" />
+  <link rel="stylesheet" href="../css/reports.css" />
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand-group">
+        <span class="zone-brand">ZONE</span>
+        <h1>لوحة التقارير والإحصائيات</h1>
+        <p class="subtitle">تحليل مباشر للمنتجات، العروض، وحالات الطلبات من Google Sheets</p>
+      </div>
+      <div class="header-actions">
+        <button id="refreshReportsBtn" class="btn btn-primary" type="button">
+          تحديث البيانات ↻
+        </button>
+        <a href="../html/dashboard.html" class="btn btn-secondary">
+          لوحة الطلبات
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-content">
+
+    <!-- شريط الحالة -->
+    <div id="reportsStatus" class="loading-text">
+      جاري سحب البيانات من جداول Google Sheets وتحليل التقارير...
+    </div>
+
+    <div id="reportsContent" class="hidden">
+
+      <!-- ملخص سريع (KPI Cards) -->
+      <section class="kpi-grid" aria-label="ملخص الأداء">
+        <article class="kpi-card">
+          <span class="kpi-label">إجمالي الطلبات</span>
+          <strong id="kpiTotalOrders" class="kpi-value">0</strong>
+          <span class="kpi-hint">كل الطلبات المسجلة</span>
+        </article>
+
+        <article class="kpi-card kpi-success">
+          <span class="kpi-label">تم تسليمها</span>
+          <strong id="kpiDelivered" class="kpi-value">0</strong>
+          <span class="kpi-hint">اكتملت المراحل الأربع</span>
+        </article>
+
+        <article class="kpi-card kpi-warning">
+          <span class="kpi-label">مستلمة فقط (معلقة)</span>
+          <strong id="kpiReceivedOnly" class="kpi-value">0</strong>
+          <span class="kpi-hint">تم الاستلام ولم تبدأ باقي المراحل</span>
+        </article>
+
+        <article class="kpi-card kpi-danger">
+          <span class="kpi-label">طلبات مرفوضة</span>
+          <strong id="kpiRejected" class="kpi-value">0</strong>
+          <span class="kpi-hint">حالة الاستلام FALSE أو مرفوض</span>
+        </article>
+
+        <article class="kpi-card kpi-accent">
+          <span class="kpi-label">إجمالي المبيعات</span>
+          <strong id="kpiRevenue" class="kpi-value">0 ج.م</strong>
+          <span id="kpiLastUpdated" class="kpi-hint">آخر تحديث: —</span>
+        </article>
+      </section>
+
+      <!-- أكثر منتج وأكثر عرض طلبًا -->
+      <section class="grid-2 highlights-grid">
+        <article class="card highlight-card">
+          <div class="card-header">
+            <h2>أكثر منتج عليه طلب</h2>
+            <span class="badge">الأكثر مبيعًا</span>
+          </div>
+          <div id="topProductBox" class="highlight-body"></div>
+        </article>
+
+        <article class="card highlight-card">
+          <div class="card-header">
+            <h2>أكثر عرض عليه طلب</h2>
+            <span class="badge offer-badge">أقوى عرض</span>
+          </div>
+          <div id="topOfferBox" class="highlight-body"></div>
+        </article>
+      </section>
+
+      <!-- تقرير المنتجات -->
+      <section class="card">
+        <div class="card-header">
+          <h2>تقرير المنتجات (الوجبات)</h2>
+          <span id="productsCountBadge" class="badge">0 منتج</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>المنتج</th>
+                <th>السعر</th>
+                <th>الكمية المطلوبة</th>
+                <th>عدد الطلبات</th>
+                <th>إجمالي المبيعات</th>
+              </tr>
+            </thead>
+            <tbody id="productsReportBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- تقرير العروض -->
+      <section class="card">
+        <div class="card-header">
+          <h2>تقرير العروض</h2>
+          <span id="offersCountBadge" class="badge">0 عرض</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الكود</th>
+                <th>اسم العرض</th>
+                <th>السعر داخل العرض</th>
+                <th>الكمية المطلوبة</th>
+                <th>عدد الطلبات</th>
+                <th>إجمالي المبيعات</th>
+              </tr>
+            </thead>
+            <tbody id="offersReportBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- تفصيل حالات الطلبات -->
+      <section class="card">
+        <div class="card-header">
+          <h2>ملخص مراحل الطلبات</h2>
+          <span class="badge">تحليل الحالات</span>
+        </div>
+        <div id="statusBreakdownGrid" class="status-bars"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- مساحة الأمان فوق الفوتر -->
+  <div class="footer-clearance-zone" aria-label="اختصارات نهاية الصفحة">
+    <div class="footer-clearance-card">
+      <div>
+        <strong>زون للمشويات</strong> — تقارير مباشرة محدثة من جداول المنيو والعروض والطلبات.
+      </div>
+      <div class="footer-clearance-actions">
+        <a href="#top" class="btn-secondary">للأعلى ↑</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- البار العائم -->
+  <nav class="floating-nav admin-nav" aria-label="التنقل السريع">
+    <a href="../html/dashboard.html">الطلبات</a>
+    <a href="../html/reports.html" class="active">التقارير</a>
+    <a href="../index.html">الموقع</a>
+  </nav>
+
+  <!-- الفوتر -->
+  <footer class="zone-footer">
+    Designed &amp; Developed by <strong>Techno Science</strong> &copy; 2027
+  </footer>
+
+  <script src="../js/reports.js"></script>
+</body>
+</html>
