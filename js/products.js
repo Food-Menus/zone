@@ -510,3 +510,5 @@ clearSearchBtn.addEventListener('click', () => {
 });
 
 fetchProducts();
+
+

@@ -37,3 +37,5 @@ window.getAuthToken = function () {
   const session = window.getAuthSession();
   return session && session.token ? session.token : '';
 };
+
+

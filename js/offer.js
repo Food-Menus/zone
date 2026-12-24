@@ -268,3 +268,11 @@ function closeModal() {
 
 closeModalBtn.addEventListener('click', closeModal);
 closeModalBackdrop.addEventListener('click', closeModal);
+
+
+
+
+
+
+
+

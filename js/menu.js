@@ -569,3 +569,10 @@ updateCartBadge();
 setupSearch();
 setupFilters();
 initMenu();
+
+
+
+
+
+
+

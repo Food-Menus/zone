@@ -69,7 +69,7 @@ if (loginForm && submitBtn && errorMsg) {
         })
       );
 
-      window.location.replace("../html/dashboard.html");
+      window.location.replace("../pages/dashboard.html");
     } catch (err) {
       console.error("Login error:", err);
       if (err.message === "INVALID_JSON") {
@@ -87,3 +87,5 @@ if (loginForm && submitBtn && errorMsg) {
     }
   });
 }
+
+

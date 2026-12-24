@@ -227,3 +227,5 @@ copyPhoneBtn.addEventListener('click', async () => {
   copyToast.classList.remove('hidden');
   setTimeout(() => copyToast.classList.add('hidden'), 2500);
 });
+
+

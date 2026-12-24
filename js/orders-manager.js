@@ -92,3 +92,5 @@ window.updateOrderStatus = async function (orderId, field, checkboxEl) {
 
 document.getElementById('btn-refresh').addEventListener('click', loadOrders);
 loadOrders();
+
+
