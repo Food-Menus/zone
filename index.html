@@ -36,7 +36,7 @@
 
   <link rel="stylesheet" href="css/zone-theme.css" />
   <style>
-    /* Logo inside Top Header */
+    /* Logo replacing ZONE text in Top Header, blended with header bg */
     .brand-group {
       display: flex;
       flex-direction: row;
@@ -44,22 +44,27 @@
       gap: 14px;
     }
 
-    .brand-logo-wrap {
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      padding: 4px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    .brand-logo-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      background: transparent;
       flex-shrink: 0;
     }
 
     .brand-logo {
       display: block;
-      height: 54px;
+      height: 68px;
       width: auto;
       object-fit: contain;
+      background: transparent;
+      mix-blend-mode: screen;
+      filter: contrast(1.08);
+    }
+
+    .brand-logo.is-transparent {
+      mix-blend-mode: normal;
+      filter: none;
     }
 
     .brand-titles {
@@ -252,7 +257,7 @@
 
     @media (max-width: 600px) {
       .brand-logo {
-        height: 44px;
+        height: 54px;
       }
     }
 
@@ -288,11 +293,10 @@
   <header class="site-header">
     <div class="container header-content">
       <div class="brand-group">
-        <a href="index.html" class="brand-logo-wrap" aria-label="ZONE">
+        <a href="index.html" class="brand-logo-link" aria-label="ZONE">
           <img src="/assets/zone-logo.png" alt="ZONE - كريب ومشويات وبروست" class="brand-logo" />
         </a>
         <div class="brand-titles">
-          <div class="zone-brand">ZONE</div>
           <h1>المشويات والبروست</h1>
         </div>
       </div>
