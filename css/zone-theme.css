@@ -110,7 +110,46 @@ main,
   display: flex;
   flex-direction: column;
 }
+.brand-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
 
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  display: block;
+  height: 68px;
+  width: auto;
+  object-fit: contain;
+  background: transparent;
+  mix-blend-mode: screen;
+  filter: contrast(1.08);
+}
+
+.brand-logo.is-transparent {
+  mix-blend-mode: normal;
+  filter: none;
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 600px) {
+  .brand-logo {
+    height: 54px;
+  }
+}
 .zone-brand {
   font-size: 2.45rem;
   font-weight: 800;
