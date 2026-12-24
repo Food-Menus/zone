@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14161a" />
+  <title>الموقع ومواعيد العمل | ZONE</title>
+
+  <!-- Favicon / Tab & Mobile Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/zone-logo.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/zone-logo.png" />
+  <link rel="apple-touch-icon" href="/assets/zone-logo.png" />
+
+  <!-- Open Graph / Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZONE" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:title" content="الموقع ومواعيد العمل | ZONE" />
+  <meta property="og:description" content="اعرف موقع مطعم ZONE على الخريطة، مواعيد العمل اليومية، وأرقام التواصل المباشرة." />
+  <meta property="og:image" content="https://zone-grill.vercel.app/assets/zone-logo.png" />
+
+  <link rel="stylesheet" href="../css/zone-theme.css" />
+  <style>
+    /* Header Logo blended with dark header */
+    .brand-group {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      display: block;
+      height: 64px;
+      width: auto;
+      object-fit: contain;
+      background: transparent;
+      mix-blend-mode: screen;
+      filter: contrast(1.08);
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Location Layout */
+    .location-main {
+      flex: 1 0 auto;
+      padding-bottom: 32px;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .map-card {
+      margin-bottom: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .map-card-header {
+      padding: 20px 24px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .map-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      min-height: 360px;
+      background: var(--bg-subtle);
+    }
+
+    .map-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .map-footer-bar {
+      padding: 16px 24px;
+      background: var(--bg-page);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .side-stack .card {
+      margin-bottom: 0;
+    }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .info-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .hours-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hours-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+    }
+
+    .hours-day {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .hours-time {
+      font-weight: 700;
+      color: var(--accent);
+      direction: ltr;
+    }
+
+    .phone-card-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .phone-card-box:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .phone-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      direction: ltr;
+      letter-spacing: 0.04em;
+    }
+
+    .phone-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .copy-feedback {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    /* Above-footer clearance so floating-nav never blocks bottom actions */
+    .footer-clearance-zone {
+      margin-top: auto;
+      min-height: 132px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12px 0 24px;
+    }
+
+    .footer-clearance-card {
+      width: min(1100px, 92%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-right: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 900px) {
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .brand-logo {
+        height: 50px;
+      }
+      .map-frame-wrap {
+        min-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand-group">
+        <a href="../index.html" class="brand-logo-link" aria-label="ZONE">
+          <img src="../assets/zone-logo.png" alt="ZONE - كريب ومشويات وبروست" class="brand-logo" />
+        </a>
+        <div class="brand-titles">
+          <h1>الموقع ومواعيد العمل</h1>
+        </div>
+      </div>
+      <a href="../pages/menu.html" class="btn btn-primary">تصفح المنيو</a>
+    </div>
+  </header>
+
+  <main class="container location-main">
+    <div class="location-grid">
+
+      <!-- الخريطة -->
+      <section class="card map-card" aria-label="موقع المطعم على الخريطة">
+        <div class="map-card-header">
+          <h2>موقعنا على الخريطة</h2>
+          <span class="badge">خرائط جوجل</span>
+        </div>
+
+        <div class="map-frame-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d243.49623241231626!2d31.059229420610134!3d29.891544819163048!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145853004e4bbe1f%3A0xeb9f7df2a1cb7140!2z2YXZhNmDINi52YXYp9ix2KkgNDMw!5e1!3m2!1sen!2seg!4v1798133689952!5m2!1sen!2seg"
+            width="600"
+            height="450"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="خريطة مطعم ZONE"
+          ></iframe>
+        </div>
+
+        <div class="map-footer-bar">
+          <span class="subtitle">اضغط لفتح الموقع مباشرة في تطبيق خرائط جوجل</span>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=29.891544819163048,31.059229420610134"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            فتح الاتجاهات ↗
+          </a>
+        </div>
+      </section>
+
+      <!-- العنوان + المواعيد + أرقام التواصل -->
+      <div class="side-stack">
+
+        <section class="card" aria-label="العنوان">
+          <div class="card-header">
+            <h2>العنوان</h2>
+            <span class="badge">الفرع الرئيسي</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">المنطقة والشارع</span>
+            <span class="info-value">حدائق أكتوبر / محور 430 (عدّل حسب العنوان الفعلي)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">الإحداثيات</span>
+            <span class="info-value" dir="ltr">29.891545, 31.059229</span>
+          </div>
+        </section>
+
+        <section class="card" aria-label="مواعيد العمل">
+          <div class="card-header">
+            <h2>مواعيد العمل</h2>
+            <span class="badge">طوال الأسبوع</span>
+          </div>
+          <ul class="hours-list">
+            <li class="hours-item">
+              <span class="hours-day">السبت – الخميس</span>
+              <span class="hours-time">12:00 PM – 02:00 AM</span>
+            </li>
+            <li class="hours-item">
+              <span class="hours-day">الجمعة</span>
+              <span class="hours-time">01:00 PM – 02:30 AM</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" aria-label="أرقام التواصل">
+          <div class="card-header">
+            <h2>أرقام التواصل</h2>
+            <span class="badge">دعم فوري</span>
+          </div>
+
+          <div class="phone-card-box">
+            <div>
+              <div class="info-label">الخط المباشر وواتساب</div>
+              <div class="phone-num" data-phone="0103537048">0103537048</div>
+            </div>
+            <div class="phone-actions">
+              <button type="button" class="btn btn-secondary copy-phone-btn" data-copy="0103537048">
+                نسخ
+              </button>
+              <a
+                href="https://wa.me/20103537048"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp"
+              >
+                واتساب
+              </a>
+            </div>
+          </div>
+
+          <div class="phone-card-box">
+            <div>
+              <div class="info-label">رقم إضافي للطلبات</div>
+              <div class="phone-num" data-phone="01000000000">01000000000</div>
+            </div>
+            <div class="phone-actions">
+              <button type="button" class="btn btn-secondary copy-phone-btn" data-copy="01000000000">
+                نسخ
+              </button>
+              <a href="tel:01000000000" class="btn btn-secondary">
+                اتصال
+              </a>
+            </div>
+          </div>
+
+          <div id="copyFeedback" class="copy-feedback" aria-live="polite"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="footer-clearance-zone" aria-label="اختصار نهاية الصفحة">
+    <div class="footer-clearance-card">
+      <div><strong>ZONE</strong> — مستعدين نجهز طلبك سخن على الفحم.</div>
+      <a href="#top" class="btn btn-secondary">للأعلى ↑</a>
+    </div>
+  </div>
+
+  <footer class="zone-footer">
+    Designed &amp; Developed by <strong>Techno Science</strong> © 2027
+  </footer>
+
+  <!-- ناف بار العميل الطائر -->
+  <nav class="floating-nav" aria-label="التنقل الرئيسي">
+    <a href="menu.html" >المنيو</a>
+    <a href="order.html">السلة (<span id="cart-count">0</span>)</a>
+    <a href="follw-order.html">تتبع الطلب</a>
+    <a href="location.html" class="active">موقعنا</a>
+    <a href="login.html">الإدارة</a>
+  </nav>
+
+  <script>
+    (function () {
+      const feedback = document.getElementById('copyFeedback');
+      const buttons = document.querySelectorAll('.copy-phone-btn');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const phone = btn.getAttribute('data-copy') || '';
+          try {
+            await navigator.clipboard.writeText(phone);
+          } catch (_) {
+            const ta = document.createElement('textarea');
+            ta.value = phone;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          feedback.textContent = `تم نسخ الرقم: ${phone}`;
+          clearTimeout(btn._timer);
+          btn._timer = setTimeout(() => {
+            feedback.textContent = '';
+          }, 2200);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
