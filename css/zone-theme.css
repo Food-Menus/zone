@@ -134,6 +134,15 @@ main,
   mix-blend-mode: screen;
   filter: contrast(1.08);
 }
+.brand-logo1 {
+  display: block;
+  height: 88px;
+  width: auto;
+  object-fit: contain;
+  background: transparent;
+  mix-blend-mode: screen;
+  filter: contrast(1.08);
+}
 
 .brand-logo.is-transparent {
   mix-blend-mode: normal;
@@ -148,6 +157,11 @@ main,
 @media (max-width: 600px) {
   .brand-logo {
     height: 54px;
+  }
+}
+@media (max-width: 600px) {
+  .brand-logo1 {
+    height: 74px;
   }
 }
 .zone-brand {
