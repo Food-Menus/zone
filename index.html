@@ -5,8 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#14161a" />
   <title>ZONE | المشويات والبروست</title>
+
+  <!-- Favicon / Tab & Mobile Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/zone-logo.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/zone-logo.png" />
+  <link rel="apple-touch-icon" href="/assets/zone-logo.png" />
+
+  <!-- SEO & Canonical -->
+  <meta name="description" content="تصفح منيو ZONE للمشويات على الفحم والبروست، اطلب بسهولة وتابع طلبك لحظة بلحظة." />
+  <link rel="canonical" href="https://zone-grill.vercel.app/" />
+
+  <!-- Open Graph (WhatsApp, Telegram, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zone-grill.vercel.app/" />
+  <meta property="og:site_name" content="ZONE" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:title" content="ZONE | المشويات والبروست" />
+  <meta property="og:description" content="مشويات على الفحم وبروست بمذاق ثابت — افتح المنيو واطلب أونلاين." />
+  <meta property="og:image" content="https://zone-grill.vercel.app/assets/zone-logo.png" />
+  <meta property="og:image:secure_url" content="https://zone-grill.vercel.app/assets/zone-logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ZONE - كريب ومشويات وبروست" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZONE | المشويات والبروست" />
+  <meta name="twitter:description" content="مشويات على الفحم وبروست بمذاق ثابت — افتح المنيو واطلب أونلاين." />
+  <meta name="twitter:image" content="https://zone-grill.vercel.app/assets/zone-logo.png" />
+
   <link rel="stylesheet" href="css/zone-theme.css" />
   <style>
+    /* Logo inside Floating Nav */
+    .floating-nav .nav-brand {
+      padding: 2px;
+      background: #ffffff;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .floating-nav .nav-brand:hover {
+      background: #ffffff;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .floating-nav .nav-logo {
+      display: block;
+      height: 36px;
+      width: auto;
+      max-width: 96px;
+      object-fit: contain;
+    }
+
     /* Splash Welcome Overlay (GPU-only animation, zero lag) */
     .splash-overlay {
       position: fixed;
@@ -264,6 +316,9 @@
 
   <!-- ناف بار العميل الطائر -->
   <nav class="floating-nav" aria-label="التنقل الرئيسي">
+    <a href="index.html" class="nav-brand" aria-label="الرئيسية - ZONE">
+      <img src="/assets/zone-logo.png" alt="ZONE" class="nav-logo" />
+    </a>
     <a href="index.html" class="active">الرئيسية</a>
     <a href="pages/menu.html">المنيو</a>
     <a href="pages/order.html">السلة</a>
