@@ -62,13 +62,16 @@
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: 24px;
-      align-items: start;
+      align-items: stretch;
     }
 
     .map-card {
       margin-bottom: 0;
       padding: 0;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
     }
 
     .map-card-header {
@@ -83,17 +86,20 @@
 
     .map-frame-wrap {
       position: relative;
+      flex: 1 1 auto;
       width: 100%;
-      aspect-ratio: 16 / 11;
-      min-height: 360px;
+      min-height: 440px;
+      aspect-ratio: auto;
+      overflow: hidden;
       background: var(--bg-subtle);
     }
 
     .map-frame-wrap iframe {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
       border: 0;
       display: block;
     }
@@ -283,8 +289,8 @@
         <div class="map-frame-wrap">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d243.49623241231626!2d31.059229420610134!3d29.891544819163048!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145853004e4bbe1f%3A0xeb9f7df2a1cb7140!2z2YXZhNmDINi52YXYp9ix2KkgNDMw!5e1!3m2!1sen!2seg!4v1798133689952!5m2!1sen!2seg"
-            width="700"
-            height="900"
+            width="100%"
+            height="100%"
             style="border:0;"
             allowfullscreen=""
             loading="lazy"
@@ -375,10 +381,10 @@
               <div class="phone-num" data-phone="01147182463">01147182463</div>
             </div>
             <div class="phone-actions">
-              <button type="button" class="btn btn-secondary copy-phone-btn" data-copy="01000000000">
+              <button type="button" class="btn btn-secondary copy-phone-btn" data-copy="01147182463">
                 نسخ
               </button>
-              <a href="tel:01000000000" class="btn btn-secondary">
+              <a href="tel:01147182463" class="btn btn-secondary">
                 اتصال
               </a>
             </div>
