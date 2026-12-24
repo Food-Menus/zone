@@ -55,8 +55,8 @@
         </div>
 
         <div class="action-buttons" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
-          <button type="button" id="btn-website" class="btn-website" style="flex:1;">تأكيد الطلب عبر الموقع</button>
-          <button type="button" id="btn-whatsapp" class="btn-whatsapp" style="flex:1;">إرسال عبر واتساب</button>
+          <button type="button" id="btn-website" class="btn-website" style="flex:1;"> طلب عبر الموقع</button>
+          <button type="button" id="btn-whatsapp" class="btn-whatsapp" style="flex:1;">طلب عبر واتساب</button>
         </div>
         <p id="order-status-msg" class="status-msg"></p>
       </form>
@@ -70,13 +70,14 @@
   <!-- ناف بار العميل الطائر -->
   <nav class="floating-nav" aria-label="التنقل الرئيسي">
     <a href="menu.html">المنيو</a>
-    <a href="order.html" class="active">السلة</a>
+    <a href="order.html" class="active">السلة (<span id="cart-count">0</span>)</a>
     <a href="follw-order.html">تتبع الطلب</a>
     <a href="location.html">موقعنا</a>
     <a href="login.html">الإدارة</a>
   </nav>
 
   <script src="../js/config.js"></script>
+  <script src="../js/menu.js"></script>  
   <script src="../js/order.js"></script>
 </body>
 </html>
